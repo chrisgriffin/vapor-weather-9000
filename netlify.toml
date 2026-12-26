@@ -3,13 +3,13 @@
 # https://vaporweather9000.chrisgriffin.io/ (a CNAME on chrisgriffin.io's DNS
 # to vaporweather-9000.netlify.app, which still serves it too), Netlify's own
 # PR builds are off, and
-# each PR's preview comes from deploy-preview.yml, the fleet's shared body,
+# the loop App's webhook asks the build hook for each PR's preview,
 # at https://<branch>--vaporweather-9000.netlify.app/. The app sits at the root
 # and the Storybook under storybook/, as one build.
 
 [build]
   # The last step serves the built commit as X-Commit-Ref on every page, which
-  # the shared preview body waits for before linking a preview as current.
+  # the webhook waits for before linking a preview as current.
   command = "npm run build && npm run build-storybook -- --output-dir dist/storybook && printf '/*\n  X-Commit-Ref: %s\n' \"$COMMIT_REF\" > dist/_headers"
   publish = "dist"
 
