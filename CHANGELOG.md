@@ -3,6 +3,15 @@
 Entries start with the first release; `release-pr.yml` writes each one from
 the Conventional Commits since the previous tag.
 
+## [0.4.1](https://github.com/chrisgriffin/weather-star/compare/v0.4.0...v0.4.1) (2026-12-26)
+
+### Documentation
+
+* **claude:** fit CLAUDE.md back under its 6000-byte budget ([f78c8ff](https://github.com/chrisgriffin/weather-star/commit/f78c8ff2fe70ceec41517f30fa692659163e2028))
+* **claude:** name tokens/scripts in the typecheck line ([9f5cc0f](https://github.com/chrisgriffin/weather-star/commit/9f5cc0f5e59c4f751c8d1ed5c6e07a24a8d5e970))
+* **specs:** spec for moving the drift gate to design-delta 0.33.0 ([#200](https://github.com/chrisgriffin/weather-star/issues/200)) ([bb2c77a](https://github.com/chrisgriffin/weather-star/commit/bb2c77a17ec877f4324afa6d134f137b5a48e7d9))
+* **specs:** tick the design-delta 0.33.0 spec and say which checks can report here ([#200](https://github.com/chrisgriffin/weather-star/issues/200)) ([e6ac500](https://github.com/chrisgriffin/weather-star/commit/e6ac50053ac0cea537de1905f32c6bb295ef17aa))
+
 ## [0.4.0](https://github.com/chrisgriffin/weather-star/compare/v0.3.1...v0.4.0) (2026-12-26)
 
 ### Features
