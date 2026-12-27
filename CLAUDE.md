@@ -8,9 +8,9 @@ The fleet rules (spec, branch, commit, PR, and how a CI stub on [chrisgriffin/wo
 ## Verify gate
 
 `npm run verify`, the chain CI runs as `build / ci`, typecheck and the app's build included, then `npx --yes knip@6.46.1`; run both before opening a PR.
-`storybook / ci` is the only check that builds this checkout's Storybook; Netlify (`netlify.toml`) publishes both, production from `main` and a per-PR preview via `deploy-preview.yml`: the app at `/`, the Storybook at `storybook/`.
+`storybook / ci` is the only check that builds this checkout's Storybook; Netlify (`netlify.toml`) publishes both, production from `main` and a per-PR preview the loop App's webhook asks for: the app at `/`, the Storybook at `storybook/`.
 
-CI here is the build, Storybook, deploy preview, release and `@claude` mention (`claude-mention.yml`) stubs; the loop App's webhook starts the Evaluator gate, and rulesets require `build / ci` and `Evaluator`. `test-utils/workflow-stubs.test.ts` holds the mention stub and the Release PR stub to their callee, secrets and target.
+CI here is the build, Storybook, release and `@claude` mention (`claude-mention.yml`) stubs; the loop App's webhook starts the Evaluator gate, and rulesets require `build / ci` and `Evaluator`. `test-utils/workflow-stubs.test.ts` holds the mention stub and the Release PR stub to their callee, secrets and target.
 
 ## Integration branch
 
@@ -28,7 +28,7 @@ npm run record:nws        # record the weather service's real responses for the 
 npm run drift:verify      # design-delta: every contract against its code and styles
 npm run scaffold -- name  # a new component directory plus a draft contract
 npm run storybook         # the stories, the Tokens page, the Design Drift page
-npm run typecheck         # tsc --noEmit: app, components, .storybook, types, vitest.*setup.ts
+npm run typecheck         # tsc: app, components, tokens/scripts, .storybook, types, vitest.*setup.ts
 ```
 
 Accessibility: every component test calls `expectNoViolations` (`test-utils/axe.ts`, axe-core in jsdom), so a violation fails the gate; fix the component, never the rule. The Storybook a11y addon only shows a panel and fails nothing; it is the only contrast check, since jsdom cannot measure contrast.

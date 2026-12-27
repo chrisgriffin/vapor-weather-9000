@@ -113,7 +113,7 @@ Stylelint fails any color, size or font in a stylesheet that isn't a `--ws-*` to
 
 ## Deploys and CI
 
-- **Netlify** builds the app into `dist/` and Storybook into `dist/storybook/`, as `netlify.toml` sets out. A push to `main` publishes the live site, and `deploy-preview.yml` builds a preview for each PR.
+- **Netlify** builds the app into `dist/` and Storybook into `dist/storybook/`, as `netlify.toml` sets out. A push to `main` publishes the live site, and the loop App's webhook asks for a preview of each PR.
 - **CI** workflows in `.github/workflows/` each call a shared workflow in [chrisgriffin/workflows](https://github.com/chrisgriffin/workflows). `build / ci` runs `npm run verify`, and `storybook / ci` builds Storybook.
 - **Releases** ship when the rolling `release/next` PR merges into `main`. [releasing.md](releasing.md) has the steps.
 
