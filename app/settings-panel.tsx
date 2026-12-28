@@ -98,6 +98,8 @@ export function SettingsPanel({
   const dialog = useRef<HTMLDivElement>(null)
   const wasOpen = useRef(false)
   const opener = useRef<HTMLDivElement>(null)
+  // Numbers each search, so only the latest one submitted writes its answer.
+  const latestSearch = useRef(0)
 
   // Focus moves into the panel, on the chosen units, when it opens and back to the Settings button after,
   // never to what sits beside it.
@@ -119,15 +121,19 @@ export function SettingsPanel({
 
   const submit = async (event: FormEvent) => {
     event.preventDefault()
+    const thisSearch = ++latestSearch.current
     setNote("Searching…")
+    let found: Place[] = []
+    let next: string
     try {
-      const found = await search(query)
-      setPlaces(found)
-      setNote(found.length ? "" : "No US place matches that.")
+      found = await search(query)
+      next = found.length ? "" : "No US place matches that."
     } catch (error) {
-      setPlaces([])
-      setNote(error instanceof Error ? error.message : String(error))
+      next = error instanceof Error ? error.message : String(error)
     }
+    if (thisSearch !== latestSearch.current) return
+    setPlaces(found)
+    setNote(next)
   }
 
   const choose = (place: Place) => {
