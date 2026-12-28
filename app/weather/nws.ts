@@ -61,7 +61,8 @@ export interface CurrentConditions {
   visibility: number | null
   /**
    * Feet to the lowest broken or overcast layer, "unlimited" when there is
-   * none, and null when the station reports no sky at all.
+   * none, and null when the station reports no sky at all or no height for
+   * its broken or overcast layers.
    */
   ceiling: number | "unlimited" | null
   /** The heat index or the wind chill, whichever the station reports. */
@@ -139,16 +140,22 @@ export async function getJson<T>(url: string, fetchImpl: Fetch): Promise<T> {
   return (await response.json()) as T
 }
 
-/** Feet to the lowest broken, overcast or obscured layer. */
+/**
+ * Feet to the lowest broken, overcast or obscured layer; null when such a
+ * layer is there but no base for one is (#211).
+ */
 function ceilingOf(
   layers: CloudLayer[] | null | undefined,
 ): CurrentConditions["ceiling"] {
   if (!layers?.length) return null
-  const bases = layers
-    .filter(l => ["BKN", "OVC", "VV"].includes(l.amount ?? ""))
+  const ceilings = layers.filter(l =>
+    ["BKN", "OVC", "VV"].includes(l.amount ?? ""),
+  )
+  if (!ceilings.length) return "unlimited"
+  const bases = ceilings
     .map(l => toFeet(l.base))
     .filter((f): f is number => f !== null)
-  return bases.length ? Math.min(...bases) : "unlimited"
+  return bases.length ? Math.min(...bases) : null
 }
 
 function feelsLikeOf(

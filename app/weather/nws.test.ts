@@ -408,6 +408,27 @@ describe("loadCurrentConditions", () => {
       }),
     )
 
+  test("a broken, overcast or obscured layer with no base is an unknown ceiling, not an unlimited one (#211)", async () => {
+    const ceilingFor = async (cloudLayers: unknown[]) =>
+      (await withObservation({ cloudLayers })).ceiling
+    const noBase = { unitCode: "wmoUnit:m", value: null }
+    for (const amount of ["BKN", "OVC", "VV"]) {
+      await expect(ceilingFor([{ amount }])).resolves.toBeNull()
+      await expect(ceilingFor([{ amount, base: noBase }])).resolves.toBeNull()
+    }
+    await expect(
+      ceilingFor([
+        { amount: "FEW", base: { unitCode: "wmoUnit:m", value: 900 } },
+      ]),
+    ).resolves.toBe("unlimited")
+    await expect(
+      ceilingFor([
+        { amount: "BKN" },
+        { amount: "OVC", base: { unitCode: "wmoUnit:m", value: 1524 } },
+      ]),
+    ).resolves.toBeCloseTo(5000, 6)
+  })
+
   const icon = (path: string) =>
     `https://api.weather.gov/icons/land/${path}?size=medium`
 
