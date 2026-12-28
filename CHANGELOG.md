@@ -3,6 +3,19 @@
 Entries start with the first release; `release-pr.yml` writes each one from
 the Conventional Commits since the previous tag.
 
+## [0.4.2](https://github.com/chrisgriffin/weather-star/compare/v0.4.1...v0.4.2) (2026-12-28)
+
+### Bug Fixes
+
+* **broadcast-frame:** compare every property a contract variant can state ([79998e2](https://github.com/chrisgriffin/weather-star/commit/79998e2a2503cdec9468f7b2d78d064c21e98f1e))
+* **broadcast-frame:** declare what bleed and the radar tone change in the contract ([732e189](https://github.com/chrisgriffin/weather-star/commit/732e1894fe9469421d3069c516b2e8f803fd6d49))
+* **settings:** keep the latest place search's answer when an earlier one resolves last ([5312361](https://github.com/chrisgriffin/weather-star/commit/53123617a1d9d45f6c57a5b538d0059433aa3892))
+* **weather:** report an unknown ceiling for a broken layer with no base ([a66765f](https://github.com/chrisgriffin/weather-star/commit/a66765f83124aaf7a75921f3228659a2382287a1))
+
+### Code Refactoring
+
+* **settings:** check the search number once, and tidy the [#212](https://github.com/chrisgriffin/weather-star/issues/212) test ([5bd18fb](https://github.com/chrisgriffin/weather-star/commit/5bd18fbe94b3e3ab637c0affa843077ed53980e0))
+
 ## [0.4.1](https://github.com/chrisgriffin/weather-star/compare/v0.4.0...v0.4.1) (2026-12-26)
 
 ### Documentation
