@@ -7,6 +7,7 @@ import { expect, test, vi } from "vitest"
 import { expectNoViolations } from "../test-utils/axe"
 import { DEFAULT_SETTINGS } from "./settings"
 import { SettingsPanel } from "./settings-panel"
+import type { Place } from "./weather/location"
 
 const portland = {
   name: "Portland, Oregon",
@@ -228,23 +229,22 @@ test("Use my location is the locate icon, left of the Location field, with Searc
 test("an earlier search resolves last: the panel keeps the latest one's places and note (#212)", async () => {
   const salem = { name: "Salem, Oregon", latitude: 44.94, longitude: -123.04 }
   const answers: {
-    resolve: (places: (typeof portland)[]) => void
+    resolve: (places: Place[]) => void
     reject: (error: Error) => void
   }[] = []
   const search = vi.fn(
     () =>
-      new Promise<(typeof portland)[]>((resolve, reject) =>
+      new Promise<Place[]>((resolve, reject) =>
         answers.push({ resolve, reject }),
       ),
   )
   const { user } = setup({ search })
   await user.click(screen.getByRole("button", { name: "Settings" }))
   const field = screen.getByLabelText("Location")
-  await user.type(field, "Portland{Enter}")
-  await user.clear(field)
-  await user.type(field, "Boise{Enter}")
-  await user.clear(field)
-  await user.type(field, "Salem{Enter}")
+  for (const city of ["Portland", "Boise", "Salem"]) {
+    await user.clear(field)
+    await user.type(field, `${city}{Enter}`)
+  }
   expect(search).toHaveBeenCalledTimes(3)
 
   await act(async () => answers[2].resolve([salem]))
@@ -253,5 +253,5 @@ test("an earlier search resolves last: the panel keeps the latest one's places a
 
   expect(screen.getByRole("button", { name: "Salem, Oregon" })).toBeVisible()
   expect(screen.queryByRole("button", { name: "Portland, Oregon" })).toBeNull()
-  expect(screen.getByRole("status")).toHaveTextContent(/^$/)
+  expect(screen.getByRole("status")).toBeEmptyDOMElement()
 })

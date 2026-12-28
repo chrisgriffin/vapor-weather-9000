@@ -123,16 +123,17 @@ export function SettingsPanel({
     event.preventDefault()
     const thisSearch = ++latestSearch.current
     setNote("Searching…")
+    let found: Place[] = []
+    let next: string
     try {
-      const found = await search(query)
-      if (thisSearch !== latestSearch.current) return
-      setPlaces(found)
-      setNote(found.length ? "" : "No US place matches that.")
+      found = await search(query)
+      next = found.length ? "" : "No US place matches that."
     } catch (error) {
-      if (thisSearch !== latestSearch.current) return
-      setPlaces([])
-      setNote(error instanceof Error ? error.message : String(error))
+      next = error instanceof Error ? error.message : String(error)
     }
+    if (thisSearch !== latestSearch.current) return
+    setPlaces(found)
+    setNote(next)
   }
 
   const choose = (place: Place) => {
