@@ -224,3 +224,34 @@ test("Use my location is the locate icon, left of the Location field, with Searc
   // Its width counts its padding and border, so it stays on a 320px screen.
   expect(css).toMatch(/\.panel\s*{[^}]*box-sizing:\s*border-box/)
 })
+
+test("an earlier search resolves last: the panel keeps the latest one's places and note (#212)", async () => {
+  const salem = { name: "Salem, Oregon", latitude: 44.94, longitude: -123.04 }
+  const answers: {
+    resolve: (places: (typeof portland)[]) => void
+    reject: (error: Error) => void
+  }[] = []
+  const search = vi.fn(
+    () =>
+      new Promise<(typeof portland)[]>((resolve, reject) =>
+        answers.push({ resolve, reject }),
+      ),
+  )
+  const { user } = setup({ search })
+  await user.click(screen.getByRole("button", { name: "Settings" }))
+  const field = screen.getByLabelText("Location")
+  await user.type(field, "Portland{Enter}")
+  await user.clear(field)
+  await user.type(field, "Boise{Enter}")
+  await user.clear(field)
+  await user.type(field, "Salem{Enter}")
+  expect(search).toHaveBeenCalledTimes(3)
+
+  await act(async () => answers[2].resolve([salem]))
+  await act(async () => answers[0].resolve([portland, maine]))
+  await act(async () => answers[1].reject(new Error("answered 500")))
+
+  expect(screen.getByRole("button", { name: "Salem, Oregon" })).toBeVisible()
+  expect(screen.queryByRole("button", { name: "Portland, Oregon" })).toBeNull()
+  expect(screen.getByRole("status")).toHaveTextContent(/^$/)
+})
