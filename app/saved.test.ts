@@ -1,7 +1,7 @@
 import { beforeEach, expect, test, vi } from "vitest"
 
 import { readSaved, writeSaved } from "./saved"
-import { savedSettings } from "./settings"
+import { DEFAULT_SETTINGS, savedSettings } from "./settings"
 import { savedPlace } from "./weather/location"
 
 const portland = {
@@ -29,8 +29,21 @@ test("a visitor's settings and place from before the rename load, and move to th
 
 test("a value under the new name wins over one left under the old (#218)", () => {
   localStorage.setItem("weather-star:settings", "old")
-  writeSaved(localStorage, "settings", "new")
+  localStorage.setItem("vapor-weather-9000:settings", "new")
   expect(readSaved(localStorage, "settings")).toBe("new")
+})
+
+test("saving anew clears what is left under the old name (#218)", () => {
+  localStorage.setItem("weather-star:place", "old")
+  writeSaved(localStorage, "place", "new")
+  expect({ ...localStorage }).toEqual({ "vapor-weather-9000:place": "new" })
+})
+
+test("junk under an old name reads as none, as junk under a new one does (#218)", () => {
+  localStorage.setItem("weather-star:settings", "{not json")
+  localStorage.setItem("weather-star:place", "{not json")
+  expect(savedSettings(localStorage)).toEqual(DEFAULT_SETTINGS)
+  expect(savedPlace(localStorage)).toBeNull()
 })
 
 test("where the browser refuses the write, the old copy loads and stays (#218)", () => {

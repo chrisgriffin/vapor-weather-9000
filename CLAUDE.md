@@ -35,13 +35,13 @@ Accessibility: every component test calls `expectNoViolations` (`test-utils/axe.
 
 ## Architecture — the couplings no check catches
 
-| If you touch                                              | Then                                                                                                                   |
-| --------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------- |
-| `PREFIX` in `tokens/scripts/source.mjs`                   | `conventions.cssVarPrefix` in `design-delta.json`, and every `--vw-*` reference in `components/**` and `.storybook/**` |
-| a font family in `tokens/json/primitives/typography.json` | the font links in `.storybook/preview-head.html` and `index.html`                                                      |
-| a semantic token's `$extensions.mode`                     | `modeSelectors` in `terrazzo.config.mjs`, and the theme test in `tokens/scripts/tokens.test.mjs`                       |
-| a prop or an element in `<name>.tsx`                      | `<name>.contract.json` (props, anatomy) and `<name>.figma.tsx`; `npm run drift:verify` reports the first two           |
-| `components/badge/*`                                      | the templates in `scripts/scaffold-component.mjs`, which copy its shape                                                |
+| If you touch                                              | Then                                                                                                         |
+| --------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------ |
+| `PREFIX` in `tokens/scripts/source.mjs`                   | `conventions.cssVarPrefix` in `design-delta.json`, and every `--vw-*` reference (`git grep -e --vw-`)        |
+| a font family in `tokens/json/primitives/typography.json` | the font links in `.storybook/preview-head.html` and `index.html`                                            |
+| a semantic token's `$extensions.mode`                     | `modeSelectors` in `terrazzo.config.mjs`, and the theme test in `tokens/scripts/tokens.test.mjs`             |
+| a prop or an element in `<name>.tsx`                      | `<name>.contract.json` (props, anatomy) and `<name>.figma.tsx`; `npm run drift:verify` reports the first two |
+| `components/badge/*`                                      | the templates in `scripts/scaffold-component.mjs`, which copy its shape                                      |
 
 ## Non-negotiable invariants
 

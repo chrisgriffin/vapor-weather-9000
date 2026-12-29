@@ -44,7 +44,6 @@ test("nothing tracked brings back the old repo name or token prefix (#218)", () 
     "CHANGELOG.md", // past releases, as they shipped
     "app/saved.ts", // reads what a visitor saved under the old name
     "app/saved.test.ts",
-    "specs", // working papers, dropped before a PR
   ]
   // `git grep` exits 1 when it finds nothing.
   const { status, stdout } = spawnSync(

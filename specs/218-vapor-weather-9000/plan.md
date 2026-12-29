@@ -31,7 +31,7 @@ Spec first (this folder), tests red first, Surfaces, Design and Edge cases below
 | Both names are saved | The new one wins | `app/saved.test.ts` |
 | Storage refuses the write | The old copy stays and its value loads | `app/saved.test.ts` |
 | Storage is blocked or missing | Same as nothing saved | `app/saved.test.ts`, existing tests |
-| The old copy is junk | The default, as for new junk | `app/settings.test.ts`, existing junk path |
+| The old copy is junk | The default, as for new junk | `app/saved.test.ts` |
 | `100vw` in a stylesheet | Unchanged | the built CSS compared with `develop`'s |
 
 ## Complexity Tracking
