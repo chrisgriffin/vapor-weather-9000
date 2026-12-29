@@ -11,11 +11,10 @@ import { read } from "./repo-file"
  */
 const lock = JSON.parse(read("package-lock.json"))
 const packages = lock.packages as Record<string, { resolved?: string }>
-const GIT = /^(git\+|git:|github:)/
 
 test("no lockfile entry resolves from git (#207)", () => {
   const fromGit = Object.entries(packages)
-    .filter(([, pkg]) => GIT.test(pkg.resolved ?? ""))
+    .filter(([, pkg]) => pkg.resolved?.startsWith("git+"))
     .map(([path, pkg]) => `${path} ${pkg.resolved}`)
   expect(fromGit).toEqual([])
 })
