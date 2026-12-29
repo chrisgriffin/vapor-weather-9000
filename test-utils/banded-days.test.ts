@@ -35,9 +35,9 @@ test("each day column is a gradient in hard bands, not a smooth fade (#58)", () 
 })
 
 test("the bands run from the light token to the deep one (#58)", () => {
-  expect(gradient.trim()).toMatch(/^var\(--ws-color-broadcast-day-top\)/)
+  expect(gradient.trim()).toMatch(/^var\(--vw-color-broadcast-day-top\)/)
   expect(gradient.trim()).toMatch(
-    /var\(--ws-color-broadcast-day-bottom\) [\d.]+% 100%$/,
+    /var\(--vw-color-broadcast-day-bottom\) [\d.]+% 100%$/,
   )
 })
 

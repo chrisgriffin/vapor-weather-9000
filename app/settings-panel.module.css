@@ -4,35 +4,35 @@
   position: fixed;
   display: flex;
   align-items: center;
-  gap: var(--ws-inline-sm);
-  inset: auto var(--ws-inset-md) 0 auto;
-  block-size: var(--ws-inset-2xl);
-  color: var(--ws-color-broadcast-text);
-  filter: drop-shadow(1px 1px 0 var(--ws-color-broadcast-shadow));
+  gap: var(--vw-inline-sm);
+  inset: auto var(--vw-inset-md) 0 auto;
+  block-size: var(--vw-inset-2xl);
+  color: var(--vw-color-broadcast-text);
+  filter: drop-shadow(1px 1px 0 var(--vw-color-broadcast-shadow));
 }
 
 .panel {
   composes: panel from "./raised-panel.module.css";
   position: fixed;
-  inset: auto var(--ws-inset-md) var(--ws-inset-md) auto;
+  inset: auto var(--vw-inset-md) var(--vw-inset-md) auto;
   display: grid;
-  gap: var(--ws-stack-sm);
+  gap: var(--vw-stack-sm);
   box-sizing: border-box;
   width: min(320px, calc(100vw - 32px));
 
   /* However many choices it holds, its top stays in a short window: past
      the window less its insets, its own padding and its border, it scrolls. */
   max-height: calc(
-    100vh - 4 * var(--ws-inset-md) - 2 * var(--ws-border-width-thin)
+    100vh - 4 * var(--vw-inset-md) - 2 * var(--vw-border-width-thin)
   );
   overflow-y: auto;
-  padding: var(--ws-inset-md);
+  padding: var(--vw-inset-md);
 }
 
 .choice {
   display: flex;
   flex-wrap: wrap;
-  gap: var(--ws-stack-xs) var(--ws-inline-md);
+  gap: var(--vw-stack-xs) var(--vw-inline-md);
   margin: 0;
   padding: 0;
   border: 0;
@@ -40,20 +40,20 @@
 
 .choice legend {
   width: 100%;
-  margin-block-end: var(--ws-stack-xs);
+  margin-block-end: var(--vw-stack-xs);
   padding: 0;
-  font-weight: var(--ws-font-weight-medium);
+  font-weight: var(--vw-font-weight-medium);
 }
 
 .option {
   display: inline-flex;
-  gap: var(--ws-inline-xs);
+  gap: var(--vw-inline-xs);
   align-items: center;
 }
 
 .option input {
   margin: 0;
-  accent-color: var(--ws-color-surface-primary-default);
+  accent-color: var(--vw-color-surface-primary-default);
 }
 
 /* Use my location, the field, then Search, on one row. The field's track
@@ -62,7 +62,7 @@
 .search {
   display: grid;
   grid-template-columns: auto minmax(0, 1fr) auto;
-  gap: var(--ws-stack-xs) var(--ws-inline-sm);
+  gap: var(--vw-stack-xs) var(--vw-inline-sm);
   align-items: stretch;
 }
 
@@ -75,26 +75,26 @@
 
 .search label {
   grid-column: 1 / -1;
-  font-weight: var(--ws-font-weight-medium);
+  font-weight: var(--vw-font-weight-medium);
 }
 
 .input {
   min-width: 0;
-  padding: var(--ws-inset-xs) var(--ws-inset-sm);
-  border: var(--ws-border-width-thin) solid var(--ws-color-border-strong);
-  border-radius: var(--ws-radius-sm);
-  background: var(--ws-color-surface-subtle);
-  color: var(--ws-color-fg-default);
+  padding: var(--vw-inset-xs) var(--vw-inset-sm);
+  border: var(--vw-border-width-thin) solid var(--vw-color-border-strong);
+  border-radius: var(--vw-radius-sm);
+  background: var(--vw-color-surface-subtle);
+  color: var(--vw-color-fg-default);
   font: inherit;
 }
 
 .input:focus-visible {
-  outline: var(--ws-border-width-medium) solid var(--ws-color-focus-ring-color);
+  outline: var(--vw-border-width-medium) solid var(--vw-color-focus-ring-color);
 }
 
 .places {
   display: grid;
-  gap: var(--ws-stack-xs);
+  gap: var(--vw-stack-xs);
   margin: 0;
   padding: 0;
   list-style: none;
@@ -107,7 +107,7 @@
 
 .note {
   margin: 0;
-  color: var(--ws-color-fg-muted);
+  color: var(--vw-color-fg-muted);
 }
 
 .note:empty {
@@ -116,7 +116,7 @@
 
 .credit {
   margin: 0;
-  color: var(--ws-color-fg-muted);
+  color: var(--vw-color-fg-muted);
 }
 
 .credit a {
@@ -126,5 +126,5 @@
 /* In the panel's top corner, level with its first choice, taking no row. */
 .close {
   position: absolute;
-  inset: var(--ws-inset-xs) var(--ws-inset-xs) auto auto;
+  inset: var(--vw-inset-xs) var(--vw-inset-xs) auto auto;
 }

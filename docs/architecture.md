@@ -89,7 +89,7 @@ All in `app/radar/`.
 
 - `tokens/json/primitives/` holds raw values for color, spacing, type, radii and motion.
 - `tokens/json/semantics/` names those values by role, like `color.bg.default` or `inset.md`. Components use only these. A color has a light and a dark value, except the `color.broadcast.*` ones, which are the same in both.
-- `npm run build:tokens` builds them with [Terrazzo](https://terrazzo.app) into `tokens/css/tokens.css`, one `--ws-*` property per semantic token. Primitives are inlined and never ship ([ADR-001](adr/ADR-001-semantic-tokens-ship.md)).
+- `npm run build:tokens` builds them with [Terrazzo](https://terrazzo.app) into `tokens/css/tokens.css`, one `--vw-*` property per semantic token. Primitives are inlined and never ship ([ADR-001](adr/ADR-001-semantic-tokens-ship.md)).
 
 ### Components
 
@@ -105,7 +105,7 @@ Each component is one folder in `components/` with seven files, covering the com
 
 A contract (`<name>.contract.json`) lists a component's props, its element structure and the tokens it uses. When the code disagrees with it, the code changes ([ADR-002](adr/ADR-002-contract-is-the-source.md)). `npm run drift:verify` runs [design-delta](https://github.com/chrisgriffin/design-delta) to check every component against its contract.
 
-Stylelint fails any color, size or font in a stylesheet that isn't a `--ws-*` token.
+Stylelint fails any color, size or font in a stylesheet that isn't a `--vw-*` token.
 
 ### Storybook
 

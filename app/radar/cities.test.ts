@@ -161,13 +161,13 @@ test("the label box spaces labels at the stylesheet's sizes: 30px bold Courier, 
     primitive[group][String(alias).match(/^\{[a-z-]+\.(.+)\}$/)![1]].$value
   const css = readFileSync("app/screens/local-radar.module.css", "utf8")
   const city = css.match(/\.city \{[^}]*\}/)![0]
-  const size = city.match(/font-size: var\(--ws-font-size-([a-z0-9]+)\)/)![1]
+  const size = city.match(/font-size: var\(--vw-font-size-([a-z0-9]+)\)/)![1]
   expect(resolve("font-size", semantic["font-size"][size].$value)).toEqual({
     value: LABEL_FONT_PX,
     unit: "px",
   })
-  expect(city).toContain("font-family: var(--ws-font-family-map)")
-  expect(city).toContain("font-weight: var(--ws-font-weight-bold)")
+  expect(city).toContain("font-family: var(--vw-font-family-map)")
+  expect(city).toContain("font-weight: var(--vw-font-weight-bold)")
   expect(city).toContain(`letter-spacing: ${LABEL_TRACKING_EM}em`)
   expect(resolve("font-family", semantic["font-family"].map.$value)).toEqual([
     "Courier Prime",

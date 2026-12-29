@@ -20,7 +20,7 @@ export interface RadarCity {
   sky: { condition: Condition; night: boolean } | null
 }
 
-/** A label's text size: `--ws-font-size-3xl`, as the broadcasts' maps set city names large. */
+/** A label's text size: `--vw-font-size-3xl`, as the broadcasts' maps set city names large. */
 export const LABEL_FONT_PX = 30
 /** A label's sky icon, about twice the text's height, as on the broadcasts' maps. */
 export const LABEL_ICON_PX = 56

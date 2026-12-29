@@ -8,7 +8,7 @@
 /* The marquee runs the bar's whole width, past the still text's inset. */
 .window {
   display: block;
-  margin-inline: calc(-1 * (var(--ws-inset-3xl) + var(--ws-inset-md)));
+  margin-inline: calc(-1 * (var(--vw-inset-3xl) + var(--vw-inset-md)));
   overflow: hidden;
   white-space: nowrap;
 }
@@ -20,7 +20,7 @@
   display: inline-block;
   padding-inline-start: 100%;
   animation-name: crawl;
-  animation-timing-function: var(--ws-easing-crawl);
+  animation-timing-function: var(--vw-easing-crawl);
   animation-iteration-count: infinite;
 }
 

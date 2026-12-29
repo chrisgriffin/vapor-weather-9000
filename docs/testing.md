@@ -21,7 +21,7 @@ CI runs this as `build / ci`, and a PR merges only when it passes.
 | `typecheck`      | TypeScript finds a type error                                               |
 | `prettier:check` | A file isn't formatted                                                      |
 | `lint`           | ESLint finds a problem                                                      |
-| `lint:styles`    | A stylesheet uses a color, size, font or timing that isn't a `--ws-*` token |
+| `lint:styles`    | A stylesheet uses a color, size, font or timing that isn't a `--vw-*` token |
 | `drift:verify`   | A component disagrees with its contract, or has no contract                 |
 | `test`           | A token test (`node --test`) or a Vitest test fails                         |
 | `build`          | The app doesn't build                                                       |
@@ -72,7 +72,7 @@ jsdom draws nothing, so these read the stylesheets and the built tokens directly
 
 | Tests                                  | Check                                                                         |
 | -------------------------------------- | ----------------------------------------------------------------------------- |
-| `tokens/scripts/*.test.mjs`            | Only semantic `--ws-*` tokens ship, in both themes, named by the shared rules |
+| `tokens/scripts/*.test.mjs`            | Only semantic `--vw-*` tokens ship, in both themes, named by the shared rules |
 | `components/<name>/<name>.test.tsx`    | Each component renders as its contract says, with axe on every variant        |
 | `test-utils/a11y-coverage.test.ts`     | Every component has a test, and every component test runs axe                 |
 | `test-utils/contract-coverage.test.ts` | A component with no contract fails `drift:verify`                             |

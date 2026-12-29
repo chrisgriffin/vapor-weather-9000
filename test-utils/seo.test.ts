@@ -111,7 +111,7 @@ test("the preview image is a 1200 by 630 PNG (#100)", () => {
 test("the page starts in the tube's black, and the description is never shown, only read by crawlers (#145)", () => {
   const tokens = read("tokens/css/tokens.css")
   const token = (name: string) =>
-    new RegExp(`--ws-${name}:\\s*([^;]+);`).exec(tokens)![1]!.trim()
+    new RegExp(`--vw-${name}:\\s*([^;]+);`).exec(tokens)![1]!.trim()
   const style = /<style>([\s\S]*?)<\/style>/.exec(page.head.innerHTML)![1]!
   expect(style).toContain(
     `html {\n        background: ${token("color-broadcast-shadow")};`,

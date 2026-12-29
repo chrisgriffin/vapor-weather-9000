@@ -3,7 +3,7 @@
   "id": "condition-icon",
   "title": "ConditionIcon",
   "status": "published",
-  "_comment": "A picture of the sky for a forecast screen. Its colors are SVG fills and strokes, which a style binding cannot express, so they live in the stylesheet only and Stylelint holds them to the --ws-* tier.",
+  "_comment": "A picture of the sky for a forecast screen. Its colors are SVG fills and strokes, which a style binding cannot express, so they live in the stylesheet only and Stylelint holds them to the --vw-* tier.",
   "sources": {
     "code": {
       "path": "components/condition-icon/condition-icon.tsx",

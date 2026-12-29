@@ -24,7 +24,7 @@ const CRAWL_PX_PER_S = 100
  */
 export const CHAR_PX = 15
 const BAR_PX = SCREEN.width
-/** The bar's text inset at each side: `--ws-inset-3xl` plus `--ws-inset-md`. */
+/** The bar's text inset at each side: `--vw-inset-3xl` plus `--vw-inset-md`. */
 export const BAR_INSET_PX = 56 + 16
 /**
  * The most characters a still page holds: the bar's inner width at

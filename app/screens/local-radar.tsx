@@ -81,7 +81,7 @@ function radarColors(element: Element): RadarColors | null {
   const [light, moderate, heavy] = LEVELS.map(level => {
     context.clearRect(0, 0, 1, 1)
     context.fillStyle = style.getPropertyValue(
-      `--ws-color-broadcast-radar-${level}`,
+      `--vw-color-broadcast-radar-${level}`,
     )
     context.fillRect(0, 0, 1, 1)
     return [...context.getImageData(0, 0, 1, 1).data.subarray(0, 3)]
