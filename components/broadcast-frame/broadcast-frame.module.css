@@ -15,15 +15,15 @@
      panel glow, as the screens it recalls did. */
   background: linear-gradient(
     to bottom,
-    var(--ws-color-broadcast-sky-top),
-    var(--ws-color-broadcast-sky-bottom) 45%,
-    var(--ws-color-broadcast-glow)
+    var(--vw-color-broadcast-sky-top),
+    var(--vw-color-broadcast-sky-bottom) 45%,
+    var(--vw-color-broadcast-glow)
   );
-  color: var(--ws-color-broadcast-text);
-  font-family: var(--ws-font-family-broadcast);
-  font-size: var(--ws-font-size-4xl);
-  line-height: var(--ws-line-height-broadcast);
-  text-shadow: 2px 2px 0 var(--ws-color-broadcast-shadow);
+  color: var(--vw-color-broadcast-text);
+  font-family: var(--vw-font-family-broadcast);
+  font-size: var(--vw-font-size-4xl);
+  line-height: var(--vw-line-height-broadcast);
+  text-shadow: 2px 2px 0 var(--vw-color-broadcast-shadow);
 }
 
 /* The radar's own screen: a taller header and no bar, the map running to the
@@ -41,32 +41,32 @@
   /* Narrow enough that "Extended Forecast" fits on one line beside the
      stretched clock at its widest time, the title starting where the
      broadcasts' does. */
-  gap: var(--ws-inline-sm);
+  gap: var(--vw-inline-sm);
   align-items: center;
-  padding-block-start: var(--ws-stack-lg);
-  padding-inline: var(--ws-inset-2xl) var(--ws-inset-4xl);
+  padding-block-start: var(--vw-stack-lg);
+  padding-inline: var(--vw-inset-2xl) var(--vw-inset-4xl);
 
   /* Orange to magenta, ending on a diagonal short of the clock, below a blank
      strip of sky across the top. */
   background: linear-gradient(
       100deg,
-      var(--ws-color-broadcast-band-start) 10%,
-      var(--ws-color-broadcast-band-end) 74%,
+      var(--vw-color-broadcast-band-start) 10%,
+      var(--vw-color-broadcast-band-end) 74%,
       transparent 74.5%
     )
-    0 var(--ws-stack-lg) / 100% calc(100% - var(--ws-stack-lg)) no-repeat;
+    0 var(--vw-stack-lg) / 100% calc(100% - var(--vw-stack-lg)) no-repeat;
 }
 
 /* Pale to deep lavender, ending on a diagonal near the right edge. */
 .frame[data-tone="radar"] .header {
-  padding-inline-end: var(--ws-inset-3xl);
+  padding-inline-end: var(--vw-inset-3xl);
   background: linear-gradient(
       100deg,
-      var(--ws-color-broadcast-radar-band-start) 10%,
-      var(--ws-color-broadcast-radar-band-end) 86%,
+      var(--vw-color-broadcast-radar-band-start) 10%,
+      var(--vw-color-broadcast-radar-band-end) 86%,
       transparent 86.5%
     )
-    0 var(--ws-stack-lg) / 100% calc(100% - var(--ws-stack-lg)) no-repeat;
+    0 var(--vw-stack-lg) / 100% calc(100% - var(--vw-stack-lg)) no-repeat;
 }
 
 /* Taller than the band: it overlaps the strip of sky above and the panel
@@ -76,11 +76,11 @@
   align-self: start;
   width: 104px;
   height: 82px;
-  margin-block-start: calc(-1 * var(--ws-stack-xs));
+  margin-block-start: calc(-1 * var(--vw-stack-xs));
 
   /* The slot's size in em, 5.2 by 4.1, is the size a logo drawn in em
      fills. */
-  font-size: var(--ws-font-size-xl);
+  font-size: var(--vw-font-size-xl);
 }
 
 /* Two lines set tighter than their size, as the broadcasts' titles were. */
@@ -88,28 +88,28 @@
   display: grid;
   flex: 1;
   margin: 0;
-  color: var(--ws-color-broadcast-title);
-  font-size: var(--ws-font-size-4xl);
-  font-weight: var(--ws-font-weight-regular);
+  color: var(--vw-color-broadcast-title);
+  font-size: var(--vw-font-size-4xl);
+  font-weight: var(--vw-font-weight-regular);
   line-height: 0.75em;
 }
 
 .title[data-lead] > :first-child {
-  color: var(--ws-color-broadcast-text);
+  color: var(--vw-color-broadcast-text);
 }
 
 .frame[data-tone="radar"] .title {
-  color: var(--ws-color-broadcast-text);
-  font-family: var(--ws-font-family-heading);
-  font-weight: var(--ws-font-weight-bold);
-  line-height: var(--ws-line-height-flat);
+  color: var(--vw-color-broadcast-text);
+  font-family: var(--vw-font-family-heading);
+  font-weight: var(--vw-font-weight-bold);
+  line-height: var(--vw-line-height-flat);
 }
 
 /* Low in the band, as the broadcasts set it. */
 .clock {
   align-self: end;
-  padding-block-end: var(--ws-stack-xs);
-  font-size: var(--ws-font-size-2xl);
+  padding-block-end: var(--vw-stack-xs);
+  font-size: var(--vw-font-size-2xl);
   line-height: 0.85em;
   text-align: end;
   text-transform: uppercase;
@@ -138,11 +138,11 @@
    runs flush down to the bar. */
 .panel {
   min-height: 0;
-  margin-inline: var(--ws-inset-3xl);
-  padding-inline: var(--ws-inset-md);
+  margin-inline: var(--vw-inset-3xl);
+  padding-inline: var(--vw-inset-md);
   overflow: hidden;
-  background: var(--ws-color-broadcast-panel);
-  box-shadow: inset 0 0 12px 2px var(--ws-color-broadcast-panel-glow);
+  background: var(--vw-color-broadcast-panel);
+  box-shadow: inset 0 0 12px 2px var(--vw-color-broadcast-panel-glow);
 }
 
 /* Bleed: the content fills the row edge to edge and down to the bar, with no
@@ -163,14 +163,14 @@
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
-  padding-inline: calc(var(--ws-inset-3xl) + var(--ws-inset-md));
+  padding-inline: calc(var(--vw-inset-3xl) + var(--vw-inset-md));
 
   /* A black line over a white one along its top. */
-  border-block-start: var(--ws-border-width-medium) solid
-    var(--ws-color-broadcast-ticker-edge);
-  background: var(--ws-color-broadcast-ticker);
-  box-shadow: inset 0 var(--ws-border-width-medium) 0
-    var(--ws-color-broadcast-ticker-highlight);
+  border-block-start: var(--vw-border-width-medium) solid
+    var(--vw-color-broadcast-ticker-edge);
+  background: var(--vw-color-broadcast-ticker);
+  box-shadow: inset 0 var(--vw-border-width-medium) 0
+    var(--vw-color-broadcast-ticker-highlight);
 }
 
 /* An overlong line ends in an ellipsis instead of widening the frame, whether

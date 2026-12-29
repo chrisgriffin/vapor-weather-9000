@@ -199,13 +199,13 @@ test("overlays a phosphor mask on the picture: red, green and blue stripes a win
   expect(mask).toContain("mix-blend-mode: overlay")
   expect(mask).toContain("--triad: calc(3px / var(--screen-scale, 1))")
   expect(mask).toContain(
-    "repeating-linear-gradient( to bottom, transparent 0, var(--ws-color-broadcast-crt-mask-gap) 1px, transparent 2px )",
+    "repeating-linear-gradient( to bottom, transparent 0, var(--vw-color-broadcast-crt-mask-gap) 1px, transparent 2px )",
   )
   expect(mask).toContain(
-    "var(--ws-color-broadcast-crt-phosphor-red) 0 calc(var(--triad) / 3)",
+    "var(--vw-color-broadcast-crt-phosphor-red) 0 calc(var(--triad) / 3)",
   )
-  expect(mask).toContain("var(--ws-color-broadcast-crt-phosphor-green)")
-  expect(mask).toContain("var(--ws-color-broadcast-crt-phosphor-blue)")
+  expect(mask).toContain("var(--vw-color-broadcast-crt-phosphor-green)")
+  expect(mask).toContain("var(--vw-color-broadcast-crt-phosphor-blue)")
   // The stage tells the mask the scale it draws the screen at.
   const { style } = screen.getByTestId("stage-screen")
   expect(Number(style.getPropertyValue("--screen-scale"))).toBeCloseTo(
@@ -217,12 +217,12 @@ test("overlays a phosphor mask on the picture: red, green and blue stripes a win
 
 test("shapes the tube's face: rounded corners, black outside them, the edges darkened (#118)", () => {
   expect(rule(".crt")).toContain(
-    "radial-gradient( ellipse at center, transparent 72%, var(--ws-color-broadcast-crt-vignette) )",
+    "radial-gradient( ellipse at center, transparent 72%, var(--vw-color-broadcast-crt-vignette) )",
   )
   const face = rule(".crt::after")
-  expect(face).toContain("border-radius: var(--ws-radius-tube)")
-  expect(face).toContain("0 0 0 32px var(--ws-color-broadcast-shadow)")
-  expect(face).toContain("var(--ws-color-broadcast-crt-vignette)")
+  expect(face).toContain("border-radius: var(--vw-radius-tube)")
+  expect(face).toContain("0 0 0 32px var(--vw-color-broadcast-shadow)")
+  expect(face).toContain("var(--vw-color-broadcast-crt-vignette)")
   expect(rule(".crt")).toContain("overflow: hidden")
 })
 
@@ -234,8 +234,8 @@ test("lays faint grain over the picture, jumping four times a cycle, held still 
   for (const part of [
     "mix-blend-mode: overlay",
     "animation-name: grain",
-    "animation-duration: var(--ws-duration-grain)",
-    "animation-timing-function: var(--ws-easing-grain)",
+    "animation-duration: var(--vw-duration-grain)",
+    "animation-timing-function: var(--vw-easing-grain)",
     "animation-iteration-count: infinite",
   ])
     expect(grain).toContain(part)
@@ -264,13 +264,13 @@ test("lays a hum bar in the glass: a streaked band, waiting above the picture fo
   // A bright band with a fainter dark one, streaked by noise along the
   // lines, the streaks drifting.
   const band = rule(".humStreaks")
-  expect(band).toContain("var(--ws-color-broadcast-crt-roll-shadow) 15%")
-  expect(band).toContain("var(--ws-color-broadcast-crt-roll) 60%")
+  expect(band).toContain("var(--vw-color-broadcast-crt-roll-shadow) 15%")
+  expect(band).toContain("var(--vw-color-broadcast-crt-roll) 60%")
   expect(band).toMatch(/mask-image: url\("data:image\/svg\+xml,.*feTurbulence/)
   for (const part of [
     "animation-name: roll-drift;",
-    "animation-duration: var(--ws-duration-roll-drift)",
-    "animation-timing-function: var(--ws-easing-roll)",
+    "animation-duration: var(--vw-duration-roll-drift)",
+    "animation-timing-function: var(--vw-easing-roll)",
     "animation-iteration-count: infinite",
   ])
     expect(band).toContain(part)
@@ -297,8 +297,8 @@ test("comes on as a CRT did: a point, a line, then the picture, its glare settli
   for (const part of [
     "transform-origin: center",
     "animation-name: power-on",
-    "animation-duration: var(--ws-duration-power-on)",
-    "animation-timing-function: var(--ws-easing-power-on)",
+    "animation-duration: var(--vw-duration-power-on)",
+    "animation-timing-function: var(--vw-easing-power-on)",
   ])
     expect(power).toContain(part)
   const frames = /@keyframes power-on\s*{([\s\S]*?)\n}/.exec(css)![1]!
@@ -310,7 +310,7 @@ test("comes on as a CRT did: a point, a line, then the picture, its glare settli
   expect(at("0%")).toContain("filter: brightness(5)")
   expect(at("100%")).toContain("filter: brightness(1)")
   // The tube behind it is black.
-  expect(rule(".fit")).toContain("background: var(--ws-color-broadcast-shadow)")
+  expect(rule(".fit")).toContain("background: var(--vw-color-broadcast-shadow)")
   // Done before the title card's warm arc sweeps in.
   const motion = JSON.parse(
     readFileSync("tokens/json/semantics/motion.json", "utf8"),

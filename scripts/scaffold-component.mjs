@@ -38,11 +38,11 @@ export function ${pascal}({ children, className, ...rest }: ${pascal}Props) {
 }
 `,
   [`${name}.module.css`]: `.${camel} {
-  padding: var(--ws-inset-md);
-  color: var(--ws-color-fg-default);
-  font-family: var(--ws-font-family-body);
-  font-size: var(--ws-font-size-md);
-  line-height: var(--ws-line-height-body);
+  padding: var(--vw-inset-md);
+  color: var(--vw-color-fg-default);
+  font-family: var(--vw-font-family-body);
+  font-size: var(--vw-font-size-md);
+  line-height: var(--vw-line-height-body);
 }
 `,
   [`${name}.stories.tsx`]: `import type { Meta, StoryObj } from "@storybook/react-vite"

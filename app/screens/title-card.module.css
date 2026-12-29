@@ -4,8 +4,8 @@
   width: var(--screen-width, 640px);
   height: var(--screen-height, 480px);
   overflow: hidden;
-  background: var(--ws-color-broadcast-sky-top);
-  color: var(--ws-color-broadcast-text);
+  background: var(--vw-color-broadcast-sky-top);
+  color: var(--vw-color-broadcast-text);
 }
 
 /* Real footage, filling the card behind the arcs, the logo and the title. */
@@ -27,27 +27,27 @@
 /* Each arc casts a soft shadow onto the footage, so it stands above it. */
 .warm,
 .cool {
-  filter: drop-shadow(0 0 12px var(--ws-color-broadcast-scene-arc-shadow));
+  filter: drop-shadow(0 0 12px var(--vw-color-broadcast-scene-arc-shadow));
 }
 
 .warmStop {
-  stop-color: var(--ws-color-broadcast-scene-arc-warm);
+  stop-color: var(--vw-color-broadcast-scene-arc-warm);
 }
 
 .warmEdgeStop {
-  stop-color: var(--ws-color-broadcast-scene-arc-warm-edge);
+  stop-color: var(--vw-color-broadcast-scene-arc-warm-edge);
 }
 
 .coolTopStop {
-  stop-color: var(--ws-color-broadcast-scene-arc-cool-top);
+  stop-color: var(--vw-color-broadcast-scene-arc-cool-top);
 }
 
 .coolMidStop {
-  stop-color: var(--ws-color-broadcast-scene-arc-cool-mid);
+  stop-color: var(--vw-color-broadcast-scene-arc-cool-mid);
 }
 
 .coolStop {
-  stop-color: var(--ws-color-broadcast-scene-arc-cool);
+  stop-color: var(--vw-color-broadcast-scene-arc-cool);
 }
 
 /*
@@ -60,9 +60,9 @@
   transform-box: fill-box;
   transform-origin: 0 100%;
   animation-name: sweep;
-  animation-duration: var(--ws-duration-sweep);
-  animation-timing-function: var(--ws-easing-entrance);
-  animation-delay: var(--ws-delay-sweep);
+  animation-duration: var(--vw-duration-sweep);
+  animation-timing-function: var(--vw-easing-entrance);
+  animation-delay: var(--vw-delay-sweep);
   animation-fill-mode: both;
 }
 
@@ -94,11 +94,11 @@
   inset: 48px 56px auto auto;
   width: 156px;
   height: 123px;
-  font-size: var(--ws-font-size-3xl);
+  font-size: var(--vw-font-size-3xl);
   animation-name: reveal;
-  animation-duration: var(--ws-duration-reveal);
-  animation-timing-function: var(--ws-easing-entrance);
-  animation-delay: var(--ws-delay-logo);
+  animation-duration: var(--vw-duration-reveal);
+  animation-timing-function: var(--vw-easing-entrance);
+  animation-delay: var(--vw-delay-logo);
   animation-fill-mode: both;
 }
 
@@ -107,22 +107,22 @@
   inset: 170px auto auto 84px;
   display: grid;
   margin: 0;
-  font-family: var(--ws-font-family-display);
-  font-size: var(--ws-font-size-7xl);
-  font-weight: var(--ws-font-weight-regular);
-  line-height: var(--ws-line-height-flat);
+  font-family: var(--vw-font-family-display);
+  font-size: var(--vw-font-size-7xl);
+  font-weight: var(--vw-font-weight-regular);
+  line-height: var(--vw-line-height-flat);
 
   /* Raised lettering: three 1px steps of a gray edge, then a soft shadow
      under the whole of it. Each drop shadow falls from the one before. */
-  filter: drop-shadow(1px 1px 0 var(--ws-color-broadcast-title-card-edge))
-    drop-shadow(1px 1px 0 var(--ws-color-broadcast-title-card-edge))
-    drop-shadow(1px 1px 0 var(--ws-color-broadcast-title-card-edge))
-    drop-shadow(3px 4px 3px var(--ws-color-broadcast-shadow));
+  filter: drop-shadow(1px 1px 0 var(--vw-color-broadcast-title-card-edge))
+    drop-shadow(1px 1px 0 var(--vw-color-broadcast-title-card-edge))
+    drop-shadow(1px 1px 0 var(--vw-color-broadcast-title-card-edge))
+    drop-shadow(3px 4px 3px var(--vw-color-broadcast-shadow));
   transform-origin: 40% 50%;
   animation-name: reveal;
-  animation-duration: var(--ws-duration-reveal);
-  animation-timing-function: var(--ws-easing-entrance);
-  animation-delay: var(--ws-delay-title);
+  animation-duration: var(--vw-duration-reveal);
+  animation-timing-function: var(--vw-easing-entrance);
+  animation-delay: var(--vw-delay-title);
   animation-fill-mode: both;
 }
 
@@ -130,8 +130,8 @@
 .title > span {
   background: linear-gradient(
     to bottom,
-    var(--ws-color-broadcast-title-card-light) 30%,
-    var(--ws-color-broadcast-title-card-dark)
+    var(--vw-color-broadcast-title-card-light) 30%,
+    var(--vw-color-broadcast-title-card-dark)
   );
   background-clip: text;
   color: transparent;
@@ -142,9 +142,9 @@
   position: absolute;
   inset: auto auto 48px 84px;
   margin: 0;
-  font-family: var(--ws-font-family-broadcast);
-  font-size: var(--ws-font-size-3xl);
-  line-height: var(--ws-line-height-flat);
-  text-shadow: 2px 2px 0 var(--ws-color-broadcast-shadow);
+  font-family: var(--vw-font-family-broadcast);
+  font-size: var(--vw-font-size-3xl);
+  line-height: var(--vw-line-height-flat);
+  text-shadow: 2px 2px 0 var(--vw-color-broadcast-shadow);
   text-transform: uppercase;
 }

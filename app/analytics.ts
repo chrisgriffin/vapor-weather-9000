@@ -8,7 +8,7 @@ import type { HtmlTagDescriptor, Plugin, PluginOption } from "vite"
 
 const MEASUREMENT_ID = /^G-[A-Z0-9]+$/
 
-const ANALYTICS_PLUGIN = "weather-star:analytics"
+const ANALYTICS_PLUGIN = "vapor-weather-9000:analytics"
 
 /** Google's gtag.js snippet for one GA4 measurement ID, as head tags. */
 export function gtagTags(id: string): HtmlTagDescriptor[] {

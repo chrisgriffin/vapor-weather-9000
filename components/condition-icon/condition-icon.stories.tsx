@@ -33,7 +33,7 @@ export const AllConditions: Story = {
         gridTemplateColumns: "repeat(7, 96px)",
         gap: 16,
         padding: 16,
-        background: "var(--ws-color-broadcast-panel)",
+        background: "var(--vw-color-broadcast-panel)",
       }}
     >
       {[false, true].flatMap(night =>

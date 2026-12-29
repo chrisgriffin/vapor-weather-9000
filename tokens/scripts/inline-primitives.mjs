@@ -1,11 +1,11 @@
 // The post-pass that makes only the semantic tier ship: every
-// `var(--ws-primitive-*)` is replaced with that primitive's final value and
+// `var(--vw-primitive-*)` is replaced with that primitive's final value and
 // the primitive declarations are dropped. A primitive whose value references
 // another primitive is resolved through the chain first, and a cycle throws
 // (#23). A reference is found in any spelling a `var()` takes (whitespace
 // inside the parentheses, a fallback after a comma), a primitive declared
 // twice throws rather than one value silently winning for every block, and
-// any `--ws-primitive-*` still in the output throws, so no `var()` to a
+// any `--vw-primitive-*` still in the output throws, so no `var()` to a
 // dropped declaration can ship. Kept apart from build-css.mjs, which runs the
 // build when it is loaded, so a test can import it.
 import { PREFIX } from "./source.mjs"

@@ -261,9 +261,9 @@ test("a place chosen in the picker loads there and is kept for the next visit (#
       expect.anything(),
     )
   })
-  expect(JSON.parse(localStorage.getItem("weather-star:place")!)).toMatchObject(
-    { name: "Portland, Oregon" },
-  )
+  expect(
+    JSON.parse(localStorage.getItem("vapor-weather-9000:place")!),
+  ).toMatchObject({ name: "Portland, Oregon" })
 })
 
 test("blocked site data still shows the screens (#48)", async () => {
@@ -417,15 +417,15 @@ test("the logo sets VAPOR, WEATHER and 9000 in the era's cable-logo style, the s
   const css = readFileSync("app/logo.module.css", "utf8")
   const rule = css.match(/\.logo\s*{[^}]*}/)![0]
   for (const part of [
-    "font-family: var(--ws-font-family-logo)",
-    "font-weight: var(--ws-font-weight-black)",
+    "font-family: var(--vw-font-family-logo)",
+    "font-weight: var(--vw-font-weight-black)",
     "text-transform: uppercase",
-    "border: var(--ws-border-width-logo-ring) solid var(--ws-color-broadcast-logo-edge)",
-    "border-radius: var(--ws-radius-logo)",
-    "outline: var(--ws-border-width-logo-rim) solid var(--ws-color-broadcast-logo)",
-    "box-shadow: 0.1em 0.1em 0 var(--ws-border-width-logo-rim)",
+    "border: var(--vw-border-width-logo-ring) solid var(--vw-color-broadcast-logo-edge)",
+    "border-radius: var(--vw-radius-logo)",
+    "outline: var(--vw-border-width-logo-rim) solid var(--vw-color-broadcast-logo)",
+    "box-shadow: 0.1em 0.1em 0 var(--vw-border-width-logo-rim)",
     // Dark at the top, lighter at the foot (#116).
-    "background: linear-gradient( to bottom, var(--ws-color-broadcast-logo-top), var(--ws-color-broadcast-logo-bottom) )",
+    "background: linear-gradient( to bottom, var(--vw-color-broadcast-logo-top), var(--vw-color-broadcast-logo-bottom) )",
   ])
     expect(rule.replace(/\s+/g, " ")).toContain(part)
   expect(rule).not.toMatch(/\d+px/)
@@ -436,18 +436,18 @@ test("the logo sets VAPOR, WEATHER and 9000 in the era's cable-logo style, the s
     ["border-width-logo-rim", "0.08em"],
     ["radius-logo", "0.55em"],
   ])
-    expect(tokens).toContain(`--ws-${name}: ${value};`)
+    expect(tokens).toContain(`--vw-${name}: ${value};`)
   // Until Roboto Condensed loads, the name falls to a condensed face, never
   // a normal-width one that would run WEATHER into the ring.
   expect(tokens).toMatch(
-    /--ws-font-family-logo: "Roboto Condensed", "Arial Narrow", sans-serif;/,
+    /--vw-font-family-logo: "Roboto Condensed", "Arial Narrow", sans-serif;/,
   )
   // Both slots are 5.2 by 4.1 em at their own font size, so the logo keeps
   // its proportions on every screen.
   const px = (name: string) =>
     Number(
       readFileSync("tokens/css/tokens.css", "utf8").match(
-        new RegExp(`--ws-font-size-${name}: (\\d+)px`),
+        new RegExp(`--vw-font-size-${name}: (\\d+)px`),
       )![1],
     )
   for (const [file, size] of [
@@ -455,7 +455,7 @@ test("the logo sets VAPOR, WEATHER and 9000 in the era's cable-logo style, the s
     ["app/screens/title-card.module.css", "3xl"],
   ]) {
     const slot = readFileSync(file, "utf8").match(/\n\.logo\s*{[^}]*}/)![0]
-    expect(slot).toContain(`font-size: var(--ws-font-size-${size})`)
+    expect(slot).toContain(`font-size: var(--vw-font-size-${size})`)
     expect(slot).not.toMatch(/border|background|font-family/)
     const width = Number(slot.match(/width: (\d+)px/)![1])
     const height = Number(slot.match(/height: (\d+)px/)![1])

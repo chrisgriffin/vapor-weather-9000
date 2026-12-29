@@ -146,18 +146,18 @@ const token = (name: string) => {
 // Each delay is a motion token, as every motion value in a stylesheet is.
 const delay = (selector: string) =>
   token(
-    /animation-delay:\s*var\(--ws-(delay-[a-z]+)\)/.exec(rule(selector))![1]!,
+    /animation-delay:\s*var\(--vw-(delay-[a-z]+)\)/.exec(rule(selector))![1]!,
   )
 
 test("comes in as the broadcasts did: the warm arc, then the title, then the logo (#102)", () => {
   expect(rule(".warm")).toMatch(/animation-name:\s*sweep/)
   expect(rule(".warm")).toMatch(
-    /animation-duration:\s*var\(--ws-duration-sweep\)/,
+    /animation-duration:\s*var\(--vw-duration-sweep\)/,
   )
   for (const part of [".title", ".logo"]) {
     expect(rule(part)).toMatch(/animation-name:\s*reveal/)
     expect(rule(part)).toMatch(
-      /animation-duration:\s*var\(--ws-duration-reveal\)/,
+      /animation-duration:\s*var\(--vw-duration-reveal\)/,
     )
   }
   expect(css).toMatch(
@@ -212,7 +212,7 @@ test("shades its arcs as the broadcasts did: the warm one rust at its edges, the
     [".coolStop", "scene-arc-cool"],
   ] as const)
     expect(rule(stop)).toMatch(
-      new RegExp(`stop-color:\\s*var\\(--ws-color-broadcast-${token}\\)`),
+      new RegExp(`stop-color:\\s*var\\(--vw-color-broadcast-${token}\\)`),
     )
 })
 
@@ -268,7 +268,7 @@ test("each arc casts a soft shadow on the footage (#116)", () => {
   expect(arcs.map(a => a.getAttribute("class"))).toEqual(["warm", "cool"])
   for (const arc of [".warm", ".cool"])
     expect(rule(arc)).toMatch(
-      /filter:\s*drop-shadow\(0 0 12px var\(--ws-color-broadcast-scene-arc-shadow\)\)/,
+      /filter:\s*drop-shadow\(0 0 12px var\(--vw-color-broadcast-scene-arc-shadow\)\)/,
     )
 })
 
@@ -279,9 +279,9 @@ test("raises the title: three steps of a gray edge under a soft shadow (#116)", 
   expect(filter.trim()).toBe(
     [
       ...Array(3).fill(
-        "drop-shadow(1px 1px 0 var(--ws-color-broadcast-title-card-edge))",
+        "drop-shadow(1px 1px 0 var(--vw-color-broadcast-title-card-edge))",
       ),
-      "drop-shadow(3px 4px 3px var(--ws-color-broadcast-shadow))",
+      "drop-shadow(3px 4px 3px var(--vw-color-broadcast-shadow))",
     ].join(" "),
   )
 })

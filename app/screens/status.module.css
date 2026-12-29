@@ -1,7 +1,7 @@
 .message {
   display: grid;
   place-content: center;
-  gap: var(--ws-stack-sm);
+  gap: var(--vw-stack-sm);
   height: 100%;
   margin: 0;
   text-align: center;
@@ -12,6 +12,6 @@
 }
 
 .detail {
-  font-size: var(--ws-font-size-xl);
+  font-size: var(--vw-font-size-xl);
   overflow-wrap: anywhere;
 }

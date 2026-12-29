@@ -17,7 +17,7 @@ const svg = new DOMParser().parseFromString(
 )
 const tokens = read("tokens/css/tokens.css")
 const token = (name: string) =>
-  new RegExp(`--ws-${name}:\\s*([^;]+);`).exec(tokens)![1]!.trim()
+  new RegExp(`--vw-${name}:\\s*([^;]+);`).exec(tokens)![1]!.trim()
 
 /** A color written with commas (which SVG attributes take everywhere) as the
     tokens write it, with spaces. */

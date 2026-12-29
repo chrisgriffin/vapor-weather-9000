@@ -1,5 +1,7 @@
 import { useCallback, useState } from "react"
 
+import { readSaved, writeSaved } from "./saved"
+
 /** The viewer's choices, from the Settings panel. */
 export interface Settings {
   /** Imperial (°F, mph, inHg, miles, feet) or metric (°C, km/h, hPa, km, m). */
@@ -18,7 +20,7 @@ export const DEFAULT_SETTINGS: Settings = {
   crt: "on",
 }
 
-const SAVED_KEY = "weather-star:settings"
+const SAVED_NAME = "settings"
 
 const UNITS: readonly Units[] = ["imperial", "metric"]
 const CLOCKS: readonly Settings["clock"][] = ["12", "24"]
@@ -27,7 +29,7 @@ const CRTS: readonly Settings["crt"][] = ["on", "off"]
 /** The choices kept from an earlier visit; a missing or junk one is the default. */
 export function savedSettings(storage: Storage | undefined): Settings {
   try {
-    const value: unknown = JSON.parse(storage?.getItem(SAVED_KEY) ?? "null")
+    const value: unknown = JSON.parse(readSaved(storage, SAVED_NAME) ?? "null")
     const saved = (value ?? {}) as Partial<Record<keyof Settings, unknown>>
     return {
       units: UNITS.includes(saved.units as Units)
@@ -49,7 +51,7 @@ export function savedSettings(storage: Storage | undefined): Settings {
 /** Keeps the choices for the next visit. */
 export function saveSettings(storage: Storage | undefined, settings: Settings) {
   try {
-    storage?.setItem(SAVED_KEY, JSON.stringify(settings))
+    writeSaved(storage, SAVED_NAME, JSON.stringify(settings))
   } catch {
     // A browser that refuses storage still uses the choices this visit.
   }

@@ -1,8 +1,10 @@
 // @vitest-environment node
 
+import { spawnSync } from "node:child_process"
+
 import { expect, test } from "vitest"
 
-import { read } from "./repo-file"
+import { read, root } from "./repo-file"
 
 const NAME = "VaporWeather 9000"
 
@@ -22,11 +24,41 @@ test("the README, CLAUDE.md and docs call the app by its name (#92)", () => {
     expect(read(doc)).toContain(NAME)
 })
 
-// Tied to the repo, the release workflow and viewers' saved places (#92).
-test("the identifiers tied to the repo keep its name (#92)", () => {
-  expect(JSON.parse(read("package.json")).name).toBe("weather-star")
-  expect(read(".github/workflows/claude-mention.yml")).toContain(
-    "target: weather-star",
+const REPO = "vapor-weather-9000"
+
+test("the package, its links and the workflow stub carry the repo's name (#218)", () => {
+  const { name, repository } = JSON.parse(read("package.json"))
+  expect(name).toBe(REPO)
+  expect(repository.url).toBe(`git+https://github.com/chrisgriffin/${REPO}.git`)
+  const lock = JSON.parse(read("package-lock.json"))
+  expect([lock.name, lock.packages[""].name]).toEqual([REPO, REPO])
+  expect(read(".github/workflows/claude-mention.yml")).toMatch(
+    new RegExp(`^ +target: ${REPO}$`, "m"),
   )
-  expect(read("app/weather/location.ts")).toContain('"weather-star:place"')
+})
+
+test("nothing tracked brings back the old repo name or token prefix (#218)", () => {
+  // Built here, so this file is not one of its own findings.
+  const old = [["weather", "star"].join("-"), ["--", "ws-"].join("")]
+  const kept = [
+    "CHANGELOG.md", // past releases, as they shipped
+    "app/saved.ts", // reads what a visitor saved under the old name
+    "app/saved.test.ts",
+  ]
+  // `git grep` exits 1 when it finds nothing.
+  const { status, stdout } = spawnSync(
+    "git",
+    [
+      "grep",
+      "-n",
+      "-I",
+      "-i",
+      ...old.flatMap(term => ["-e", term]),
+      "--",
+      ...kept.map(path => `:!${path}`),
+    ],
+    { cwd: root, encoding: "utf8" },
+  )
+  expect(stdout).toBe("")
+  expect(status).toBe(1)
 })

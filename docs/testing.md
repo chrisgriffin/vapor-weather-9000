@@ -21,7 +21,7 @@ CI runs this as `build / ci`, and a PR merges only when it passes.
 | `typecheck`      | TypeScript finds a type error                                               |
 | `prettier:check` | A file isn't formatted                                                      |
 | `lint`           | ESLint finds a problem                                                      |
-| `lint:styles`    | A stylesheet uses a color, size, font or timing that isn't a `--ws-*` token |
+| `lint:styles`    | A stylesheet uses a color, size, font or timing that isn't a `--vw-*` token |
 | `drift:verify`   | A component disagrees with its contract, or has no contract                 |
 | `test`           | A token test (`node --test`) or a Vitest test fails                         |
 | `build`          | The app doesn't build                                                       |
@@ -34,21 +34,21 @@ Vitest runs in jsdom, with `fetch` stubbed, so no test touches the network.
 
 ### The app
 
-| Tests                                                                   | Check                                                                                                        |
-| ----------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------ |
-| `app/app.test.tsx`                                                      | The whole app, from the title card through each screen, the place picker, settings and errors                |
-| `app/recorded.test.tsx`                                                 | The full cycle against real recorded responses from four cities                                              |
-| `app/screens/*.test.tsx`                                                | Each screen's content and states                                                                             |
-| `app/cycle.test.ts`, `app/intro.test.ts`                                | Screen timing, arrow keys and the title card's hold                                                          |
-| `app/ticker.test.tsx`, `app/ads.test.ts`                                | The bottom bar's typing and marquee, and the ads' fake 555-01xx numbers                                      |
-| `app/settings-panel.test.tsx`, `app/settings.test.ts`                   | The Settings dialog, its choices and how they're saved                                                       |
-| `app/music.test.tsx`, `app/fullscreen.test.tsx`                         | The music's play, pause and track order, that it downloads nothing until it plays, and the Fullscreen button |
-| `app/stage.test.tsx`, `app/crt-signal.test.tsx`, `app/hum-bar.test.tsx` | The stage's fit to the window and the CRT effect                                                             |
-| `app/footer.test.tsx`, `app/clock.test.tsx`                             | The footer credit and the clock                                                                              |
-| `app/dev-controls.test.tsx`                                             | The dev-only bar that pauses and steps the cycle                                                             |
-| `app/screen-guard.test.tsx`                                             | A crashing screen shows an error instead of a blank page                                                     |
-| `app/wrap.test.ts`                                                      | Line breaking for forecast text                                                                              |
-| `app/analytics.test.ts`                                                 | Google Analytics only in production builds                                                                   |
+| Tests                                                                      | Check                                                                                                        |
+| -------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------ |
+| `app/app.test.tsx`                                                         | The whole app, from the title card through each screen, the place picker, settings and errors                |
+| `app/recorded.test.tsx`                                                    | The full cycle against real recorded responses from four cities                                              |
+| `app/screens/*.test.tsx`                                                   | Each screen's content and states                                                                             |
+| `app/cycle.test.ts`, `app/intro.test.ts`                                   | Screen timing, arrow keys and the title card's hold                                                          |
+| `app/ticker.test.tsx`, `app/ads.test.ts`                                   | The bottom bar's typing and marquee, and the ads' fake 555-01xx numbers                                      |
+| `app/settings-panel.test.tsx`, `app/settings.test.ts`, `app/saved.test.ts` | The Settings dialog, its choices and how they're saved                                                       |
+| `app/music.test.tsx`, `app/fullscreen.test.tsx`                            | The music's play, pause and track order, that it downloads nothing until it plays, and the Fullscreen button |
+| `app/stage.test.tsx`, `app/crt-signal.test.tsx`, `app/hum-bar.test.tsx`    | The stage's fit to the window and the CRT effect                                                             |
+| `app/footer.test.tsx`, `app/clock.test.tsx`                                | The footer credit and the clock                                                                              |
+| `app/dev-controls.test.tsx`                                                | The dev-only bar that pauses and steps the cycle                                                             |
+| `app/screen-guard.test.tsx`                                                | A crashing screen shows an error instead of a blank page                                                     |
+| `app/wrap.test.ts`                                                         | Line breaking for forecast text                                                                              |
+| `app/analytics.test.ts`                                                    | Google Analytics only in production builds                                                                   |
 
 ### Data and radar
 
@@ -72,7 +72,7 @@ jsdom draws nothing, so these read the stylesheets and the built tokens directly
 
 | Tests                                  | Check                                                                         |
 | -------------------------------------- | ----------------------------------------------------------------------------- |
-| `tokens/scripts/*.test.mjs`            | Only semantic `--ws-*` tokens ship, in both themes, named by the shared rules |
+| `tokens/scripts/*.test.mjs`            | Only semantic `--vw-*` tokens ship, in both themes, named by the shared rules |
 | `components/<name>/<name>.test.tsx`    | Each component renders as its contract says, with axe on every variant        |
 | `test-utils/a11y-coverage.test.ts`     | Every component has a test, and every component test runs axe                 |
 | `test-utils/contract-coverage.test.ts` | A component with no contract fails `drift:verify`                             |
@@ -85,7 +85,7 @@ Other tests in `test-utils/` check the repo's own setup.
 - The CI workflow stubs and the Netlify config
 - `CODEOWNERS` and the package scripts
 - The shared Prettier config
-- The app's name across the docs
+- The app's name across the docs, and that the old repo name and token prefix stay gone
 - Short paragraphs and no em dashes in the README and docs
 - Patched versions of `glob` and `minimatch` in the lockfile
 

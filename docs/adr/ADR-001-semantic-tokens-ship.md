@@ -7,11 +7,11 @@ date: 2026-11-07
 
 ## Context
 
-The token source has two tiers: primitives (a neutral ramp, one accent ramp, a space scale, two families) and semantics (the names a component uses, each an alias of a primitive, colors with a value per theme). Terrazzo's CSS plugin emits every token as a custom property and writes each alias as a `var()` chain, so a built stylesheet would carry both tiers and a component could reach past the semantic names to `--ws-primitive-blue-500`. The engine's audit and Stylelint's token rule both read the built CSS for the set of names a component may use.
+The token source has two tiers: primitives (a neutral ramp, one accent ramp, a space scale, two families) and semantics (the names a component uses, each an alias of a primitive, colors with a value per theme). Terrazzo's CSS plugin emits every token as a custom property and writes each alias as a `var()` chain, so a built stylesheet would carry both tiers and a component could reach past the semantic names to `--vw-primitive-blue-500`. The engine's audit and Stylelint's token rule both read the built CSS for the set of names a component may use.
 
 ## Decision
 
-`npm run build:tokens` emits only the semantic tier. A post-pass, `inlinePrimitives` in `tokens/scripts/inline-primitives.mjs` (run by `tokens/scripts/build-css.mjs`), replaces every `var(--ws-primitive-*)` with its final value, following a primitive that aliases another, and drops the primitive declarations; it fails the build on a reference cycle, a primitive declared twice, or a primitive left in its output. `tokens/scripts/tokens.test.mjs` fails when a primitive or a `var()` is left. A new value starts as a primitive aliased by a semantic token, never as a semantic literal.
+`npm run build:tokens` emits only the semantic tier. A post-pass, `inlinePrimitives` in `tokens/scripts/inline-primitives.mjs` (run by `tokens/scripts/build-css.mjs`), replaces every `var(--vw-primitive-*)` with its final value, following a primitive that aliases another, and drops the primitive declarations; it fails the build on a reference cycle, a primitive declared twice, or a primitive left in its output. `tokens/scripts/tokens.test.mjs` fails when a primitive or a `var()` is left. A new value starts as a primitive aliased by a semantic token, never as a semantic literal.
 
 ## Consequences
 

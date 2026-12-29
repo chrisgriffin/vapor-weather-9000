@@ -2,13 +2,13 @@
 .days {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: var(--ws-inline-lg);
+  gap: var(--vw-inline-lg);
   box-sizing: border-box;
   height: 100%;
   margin: 0;
-  padding: var(--ws-stack-sm) var(--ws-inset-2xl);
+  padding: var(--vw-stack-sm) var(--vw-inset-2xl);
   list-style: none;
-  line-height: var(--ws-line-height-flat);
+  line-height: var(--vw-line-height-flat);
 }
 
 /* The name, the icon, two lines of words, then Lo and Hi over their numbers. */
@@ -20,53 +20,53 @@
 
   /* The broadcasts' edge: a light line between a dark outer line and a dark
      navy inner one, the same on every side. */
-  border: var(--ws-border-width-thick) solid var(--ws-color-broadcast-day-edge);
+  border: var(--vw-border-width-thick) solid var(--vw-color-broadcast-day-edge);
   box-shadow:
-    inset 0 0 0 var(--ws-border-width-medium)
-      var(--ws-color-broadcast-day-edge-inner),
-    0 0 0 var(--ws-border-width-medium) var(--ws-color-broadcast-day-edge-outer);
+    inset 0 0 0 var(--vw-border-width-medium)
+      var(--vw-color-broadcast-day-edge-inner),
+    0 0 0 var(--vw-border-width-medium) var(--vw-color-broadcast-day-edge-outer);
 
   /* Light to deep blue in eight hard bands, not a smooth fade: the
      broadcasts' 8-bit graphics could not draw a smooth one. */
   background: linear-gradient(
-    var(--ws-color-broadcast-day-top) 0% 12.5%,
+    var(--vw-color-broadcast-day-top) 0% 12.5%,
     color-mix(
         in srgb,
-        var(--ws-color-broadcast-day-bottom) 14%,
-        var(--ws-color-broadcast-day-top)
+        var(--vw-color-broadcast-day-bottom) 14%,
+        var(--vw-color-broadcast-day-top)
       )
       12.5% 25%,
     color-mix(
         in srgb,
-        var(--ws-color-broadcast-day-bottom) 29%,
-        var(--ws-color-broadcast-day-top)
+        var(--vw-color-broadcast-day-bottom) 29%,
+        var(--vw-color-broadcast-day-top)
       )
       25% 37.5%,
     color-mix(
         in srgb,
-        var(--ws-color-broadcast-day-bottom) 43%,
-        var(--ws-color-broadcast-day-top)
+        var(--vw-color-broadcast-day-bottom) 43%,
+        var(--vw-color-broadcast-day-top)
       )
       37.5% 50%,
     color-mix(
         in srgb,
-        var(--ws-color-broadcast-day-bottom) 57%,
-        var(--ws-color-broadcast-day-top)
+        var(--vw-color-broadcast-day-bottom) 57%,
+        var(--vw-color-broadcast-day-top)
       )
       50% 62.5%,
     color-mix(
         in srgb,
-        var(--ws-color-broadcast-day-bottom) 71%,
-        var(--ws-color-broadcast-day-top)
+        var(--vw-color-broadcast-day-bottom) 71%,
+        var(--vw-color-broadcast-day-top)
       )
       62.5% 75%,
     color-mix(
         in srgb,
-        var(--ws-color-broadcast-day-bottom) 86%,
-        var(--ws-color-broadcast-day-top)
+        var(--vw-color-broadcast-day-bottom) 86%,
+        var(--vw-color-broadcast-day-top)
       )
       75% 87.5%,
-    var(--ws-color-broadcast-day-bottom) 87.5% 100%
+    var(--vw-color-broadcast-day-bottom) 87.5% 100%
   );
   text-align: center;
 }
@@ -79,7 +79,7 @@
    the other days'. */
 .name {
   grid-row: 1;
-  color: var(--ws-color-broadcast-title);
+  color: var(--vw-color-broadcast-title);
 }
 
 .icon {
@@ -99,14 +99,14 @@
 
 /* Words too long for two large lines. */
 .words[data-size="small"] {
-  font-size: var(--ws-font-size-2xl);
-  line-height: var(--ws-line-height-flat);
+  font-size: var(--vw-font-size-2xl);
+  line-height: var(--vw-line-height-flat);
 }
 
 /* Words too long for three small lines: four lines at 18px. */
 .words[data-size="smaller"] {
-  font-size: var(--ws-font-size-lg);
-  line-height: var(--ws-line-height-flat);
+  font-size: var(--vw-font-size-lg);
+  line-height: var(--vw-line-height-flat);
 }
 
 .temperatures {
@@ -124,15 +124,15 @@
 }
 
 .temperatures dt {
-  color: var(--ws-color-broadcast-title);
-  font-size: var(--ws-font-size-3xl);
+  color: var(--vw-color-broadcast-title);
+  font-size: var(--vw-font-size-3xl);
 }
 
 .low dt {
-  color: var(--ws-color-broadcast-day-low);
+  color: var(--vw-color-broadcast-day-low);
 }
 
 .temperatures dd {
   margin: 0;
-  font-size: var(--ws-font-size-5xl);
+  font-size: var(--vw-font-size-5xl);
 }

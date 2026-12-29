@@ -154,7 +154,7 @@ test("the dialog never grows past a short window's top: it scrolls instead (#118
   )
   const panel = css.match(/\n\.panel\s*{([^}]*)}/)![1].replace(/\s+/g, " ")
   expect(panel).toMatch(
-    /max-height: calc\( 100vh - 4 \* var\(--ws-inset-md\) - 2 \* var\(--ws-border-width-thin\) \);/,
+    /max-height: calc\( 100vh - 4 \* var\(--vw-inset-md\) - 2 \* var\(--vw-border-width-thin\) \);/,
   )
   expect(panel).toContain("overflow-y: auto;")
 })
@@ -193,7 +193,7 @@ test("an x at the panel's top closes it, and is its only close button (#141)", a
   // In the panel's top corner, taking no row of its own.
   const css = readFileSync("app/settings-panel.module.css", "utf8")
   expect(/\.close \{([^}]*)\}/.exec(css)![1]).toMatch(
-    /position: absolute;\s*inset: var\(--ws-inset-xs\) var\(--ws-inset-xs\) auto auto;/,
+    /position: absolute;\s*inset: var\(--vw-inset-xs\) var\(--vw-inset-xs\) auto auto;/,
   )
   await user.click(close)
   expect(screen.queryByRole("dialog")).toBeNull()

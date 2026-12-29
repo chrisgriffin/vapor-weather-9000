@@ -40,12 +40,12 @@ test("the credit and the Settings corner sit on one line, centered in the strip 
   for (const rule of [footer, opener]) {
     expect(rule).toMatch(/position:\s*fixed/)
     expect(rule).toMatch(/align-items:\s*center/)
-    expect(rule).toMatch(/block-size:\s*var\(--ws-inset-2xl\)/)
+    expect(rule).toMatch(/block-size:\s*var\(--vw-inset-2xl\)/)
   }
-  expect(token("ws-inset-2xl")).toBe(FOOTER_STRIP)
+  expect(token("vw-inset-2xl")).toBe(FOOTER_STRIP)
   // On the window's foot, each the same distance in from its side.
-  expect(footer).toMatch(/inset:\s*auto auto 0 var\(--ws-inset-md\)/)
-  expect(opener).toMatch(/inset:\s*auto var\(--ws-inset-md\) 0 auto/)
+  expect(footer).toMatch(/inset:\s*auto auto 0 var\(--vw-inset-md\)/)
+  expect(opener).toMatch(/inset:\s*auto var\(--vw-inset-md\) 0 auto/)
   // The screen sits at the window's top, the strip left under it.
   expect(ruleOf("app/stage.module.css", "stage")).toMatch(
     /place-items:\s*start center/,
@@ -55,7 +55,7 @@ test("the credit and the Settings corner sit on one line, centered in the strip 
 test("the footer is plain white text, with no box around it (#127)", () => {
   const css = readFileSync("app/footer.module.css", "utf8")
   const footer = css.match(/\.footer \{[^}]*\}/)![0]
-  expect(footer).toContain("color: var(--ws-color-broadcast-text)")
+  expect(footer).toContain("color: var(--vw-color-broadcast-text)")
   expect(footer).not.toMatch(/background|border|padding/)
   expect(css).toMatch(/\.footer a \{\s*color: inherit;\s*\}/)
 })

@@ -20,7 +20,7 @@ const css = readFileSync("tokens/css/tokens.css", "utf8")
 const token = (name: string) =>
   new RegExp(`${name}: ([^;]+);`).exec(css)?.[1] ?? ""
 const TOKENS = Object.fromEntries(
-  [...Object.values(TIMING).flat(), "--ws-easing-roll-pace"].map(name => [
+  [...Object.values(TIMING).flat(), "--vw-easing-roll-pace"].map(name => [
     name,
     token(name),
   ]),
@@ -256,10 +256,10 @@ test("runs every duration on a semantic token, a hesitation shorter than a stret
 test("reads the timing tokens live, in seconds as well as milliseconds (#118)", () => {
   const tokens = {
     ...TOKENS,
-    "--ws-duration-roll-stretch-short": "5s",
-    "--ws-duration-roll-stretch-long": "5s",
-    "--ws-duration-roll-hesitate-short": "5s",
-    "--ws-duration-roll-hesitate-long": "5s",
+    "--vw-duration-roll-stretch-short": "5s",
+    "--vw-duration-roll-stretch-long": "5s",
+    "--vw-duration-roll-hesitate-short": "5s",
+    "--vw-duration-roll-hesitate-long": "5s",
   }
   const { getByTestId } = render(<Bar random={seeded(2)} tokens={tokens} />)
   run(20)

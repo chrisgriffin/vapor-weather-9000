@@ -4,7 +4,7 @@
 //   tokens/css/tokens.css   :root                 every token, light colors
 //                           [data-theme="dark"]   dark colors
 //
-// A semantic token is `--ws-<id>`; a primitive is `--ws-primitive-<id>` only
+// A semantic token is `--vw-<id>`; a primitive is `--vw-primitive-<id>` only
 // so build-css.mjs can find it, inline it and drop it. Primitives never ship.
 // The prefix is one constant, in tokens/scripts/source.mjs.
 import { RECOMMENDED_CONFIG } from "@terrazzo/parser"

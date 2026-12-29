@@ -3,11 +3,11 @@
 .controls {
   composes: panel from "./raised-panel.module.css";
   position: fixed;
-  inset: auto auto calc(3 * var(--ws-inset-md)) var(--ws-inset-md);
+  inset: auto auto calc(3 * var(--vw-inset-md)) var(--vw-inset-md);
   display: flex;
-  gap: var(--ws-inline-sm);
+  gap: var(--vw-inline-sm);
   align-items: center;
-  padding: var(--ws-inset-xs) var(--ws-inset-sm);
+  padding: var(--vw-inset-xs) var(--vw-inset-sm);
 }
 
 .page {

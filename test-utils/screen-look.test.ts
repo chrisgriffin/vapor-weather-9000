@@ -27,7 +27,7 @@ test("Current Conditions sets its readings in seven rows both columns share, pad
   // temperature reaches above its row (#159).
   const conditions = rule(css, ".conditions")
   expect(conditions).toMatch(
-    /padding-block: var\(--ws-stack-lg\) var\(--ws-stack-md\);/,
+    /padding-block: var\(--vw-stack-lg\) var\(--vw-stack-md\);/,
   )
   expect(conditions).toMatch(/box-sizing: border-box;/)
   expect(conditions).toMatch(
@@ -57,13 +57,13 @@ test("the Extended Forecast's columns have the broadcasts' three-line edge, Lo i
   // A light line between a dark outer line and a dark navy inner one, the
   // same on every side: no offset drop shadow.
   expect(day).toMatch(
-    /border: var\(--ws-border-width-thick\) solid var\(--ws-color-broadcast-day-edge\);/,
+    /border: var\(--vw-border-width-thick\) solid var\(--vw-color-broadcast-day-edge\);/,
   )
   expect(day).toMatch(
-    /box-shadow: inset 0 0 0 var\(--ws-border-width-medium\) var\(--ws-color-broadcast-day-edge-inner\), 0 0 0 var\(--ws-border-width-medium\) var\(--ws-color-broadcast-day-edge-outer\);/,
+    /box-shadow: inset 0 0 0 var\(--vw-border-width-medium\) var\(--vw-color-broadcast-day-edge-inner\), 0 0 0 var\(--vw-border-width-medium\) var\(--vw-color-broadcast-day-edge-outer\);/,
   )
   expect(rule(css, ".low dt")).toMatch(
-    /color: var\(--ws-color-broadcast-day-low\);/,
+    /color: var\(--vw-color-broadcast-day-low\);/,
   )
 })
 
@@ -83,7 +83,7 @@ test("Current Conditions keeps the sky to one line of its 42px row", () => {
   expect(sky).toMatch(/white-space: nowrap;/)
   expect(sky).toMatch(/text-overflow: ellipsis;/)
   expect(rule(css, '.sky[data-size="small"]')).toMatch(
-    /font-size: var\(--ws-font-size-2xl\);/,
+    /font-size: var\(--vw-font-size-2xl\);/,
   )
 })
 
@@ -91,7 +91,7 @@ test("the Travel Forecast fades smoothly from dark blue at both ends to lighter 
   const css = sheet("screens/travel-forecast.module.css")
   const fade = rule(css, ".travel")
   expect(fade).toMatch(
-    /background: linear-gradient\( var\(--ws-color-broadcast-travel-edge\), var\(--ws-color-broadcast-travel-middle\), var\(--ws-color-broadcast-travel-edge\) \);/,
+    /background: linear-gradient\( var\(--vw-color-broadcast-travel-edge\), var\(--vw-color-broadcast-travel-middle\), var\(--vw-color-broadcast-travel-edge\) \);/,
   )
   expect(fade.slice(fade.indexOf("background:"))).not.toMatch(/\d%/)
   expect(css).toMatch(/\.table th, \.table td \{ height: 72px;/)
@@ -99,7 +99,7 @@ test("the Travel Forecast fades smoothly from dark blue at both ends to lighter 
 
 test("the ads' marquee runs the bar's whole width", () => {
   expect(rule(sheet("ticker.module.css"), ".window")).toMatch(
-    /margin-inline: calc\(-1 \* \(var\(--ws-inset-3xl\) \+ var\(--ws-inset-md\)\)\);/,
+    /margin-inline: calc\(-1 \* \(var\(--vw-inset-3xl\) \+ var\(--vw-inset-md\)\)\);/,
   )
 })
 
