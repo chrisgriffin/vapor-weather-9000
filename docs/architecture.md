@@ -46,7 +46,7 @@ tokens/json  ── npm run build:tokens ──  tokens/css/tokens.css
 
 ### Controls
 
-- `settings-panel.tsx` is the gear in the corner. Its dialog holds units, the clock format, the CRT toggle, the location search and the music credit. `settings.ts` saves the choices in `localStorage`.
+- `settings-panel.tsx` is the gear in the corner. Its dialog holds units, the clock format, the CRT toggle, the location search and the music credit. `settings.ts` saves the choices in `localStorage`, through `saved.ts`, which also moves what was saved under the repo's old name.
 - `music.ts` loops ten lo-fi tracks, and `music-button.tsx` plays and pauses them. Browsers hold sound until the page gets a click or a key, so the music starts on the first one. It downloads nothing until it plays.
 - `fullscreen.tsx` is the Fullscreen button, left out in browsers that can't go fullscreen.
 - `footer.tsx` is the "Made by Chris Griffin" credit in the bottom-left corner.

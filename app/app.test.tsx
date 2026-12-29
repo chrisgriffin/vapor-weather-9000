@@ -261,9 +261,9 @@ test("a place chosen in the picker loads there and is kept for the next visit (#
       expect.anything(),
     )
   })
-  expect(JSON.parse(localStorage.getItem("weather-star:place")!)).toMatchObject(
-    { name: "Portland, Oregon" },
-  )
+  expect(
+    JSON.parse(localStorage.getItem("vapor-weather-9000:place")!),
+  ).toMatchObject({ name: "Portland, Oregon" })
 })
 
 test("blocked site data still shows the screens (#48)", async () => {

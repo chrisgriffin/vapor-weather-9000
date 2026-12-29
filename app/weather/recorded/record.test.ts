@@ -19,7 +19,7 @@ import { RECORDED_PLACES, type Recorded, type Recording } from "./replay"
 const here = dirname(fileURLToPath(import.meta.url))
 
 /** The service refuses Node's default User-Agent. */
-const AGENT = "weather-star test recorder"
+const AGENT = "vapor-weather-9000 test recorder"
 
 /** The most stations a response lists that the app reads (STATIONS_TRIED). */
 const STATIONS_KEPT = 5

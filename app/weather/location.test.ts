@@ -82,7 +82,7 @@ describe("savedPlace and savePlace (#47)", () => {
     savePlace(localStorage, { latitude: 40.7, longitude: -74 })
     expect(savedPlace(localStorage)).toEqual({ latitude: 40.7, longitude: -74 })
     localStorage.setItem(
-      "weather-star:place",
+      "vapor-weather-9000:place",
       JSON.stringify({ name: 7, latitude: 40.7, longitude: -74 }),
     )
     expect(savedPlace(localStorage)).toBeNull()
@@ -90,10 +90,10 @@ describe("savedPlace and savePlace (#47)", () => {
   })
 
   test("junk, a place off the globe and a storage that throws all read as none", () => {
-    localStorage.setItem("weather-star:place", "{not json")
+    localStorage.setItem("vapor-weather-9000:place", "{not json")
     expect(savedPlace(localStorage)).toBeNull()
     localStorage.setItem(
-      "weather-star:place",
+      "vapor-weather-9000:place",
       JSON.stringify({ ...portland, latitude: 200 }),
     )
     expect(savedPlace(localStorage)).toBeNull()

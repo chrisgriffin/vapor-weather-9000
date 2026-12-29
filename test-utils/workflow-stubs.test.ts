@@ -100,7 +100,7 @@ describe("claude-mention.yml", () => {
   })
 
   test("names this repo as the target", () => {
-    expect(mapUnder(source, "with")).toEqual({ target: "weather-star" })
+    expect(mapUnder(source, "with")).toEqual({ target: "vapor-weather-9000" })
   })
 })
 

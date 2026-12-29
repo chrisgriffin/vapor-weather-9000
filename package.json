@@ -1,5 +1,5 @@
 {
-  "name": "weather-star",
+  "name": "vapor-weather-9000",
   "version": "0.4.2",
   "private": true,
   "description": "A browser weather app in the style of 1990s local cable forecasts, built on its own design system: DTCG tokens, component contracts, Storybook, and the design-delta gate.",
@@ -7,7 +7,7 @@
   "type": "module",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/chrisgriffin/weather-star.git"
+    "url": "git+https://github.com/chrisgriffin/vapor-weather-9000.git"
   },
   "engines": {
     "node": ">=22"

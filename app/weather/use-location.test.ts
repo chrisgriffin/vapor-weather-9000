@@ -114,7 +114,7 @@ test("a place chosen before the browser answers is not overridden by it", () => 
   act(() => result.current.choose(portland))
   respond(40.7, -74)
   expect(result.current.location).toEqual(portland)
-  expect(JSON.parse(localStorage.getItem("weather-star:place")!)).toEqual(
+  expect(JSON.parse(localStorage.getItem("vapor-weather-9000:place")!)).toEqual(
     portland,
   )
 })
@@ -159,7 +159,7 @@ test("a place chosen while the browser decides stands over its late answer (#48)
   })
   expect(result.current.location).toEqual(portland)
   expect(result.current.source).toBe("saved")
-  expect(JSON.parse(localStorage.getItem("weather-star:place")!)).toEqual(
+  expect(JSON.parse(localStorage.getItem("vapor-weather-9000:place")!)).toEqual(
     portland,
   )
 })
@@ -178,10 +178,12 @@ test("the load-time answer arriving after Use my location does not override it",
   act(() => give(loadTime, 1, 2))
   expect(result.current.location).toEqual({ latitude: 40.7, longitude: -74 })
   expect(result.current.source).toBe("browser")
-  expect(JSON.parse(localStorage.getItem("weather-star:place")!)).toEqual({
-    latitude: 40.7,
-    longitude: -74,
-  })
+  expect(JSON.parse(localStorage.getItem("vapor-weather-9000:place")!)).toEqual(
+    {
+      latitude: 40.7,
+      longitude: -74,
+    },
+  )
 })
 
 test("a load-time answer while Use my location waits is replaced by the newer answer", async () => {
@@ -196,8 +198,10 @@ test("a load-time answer while Use my location waits is replaced by the newer an
     expect(await asked).toBe(true)
   })
   expect(result.current.location).toEqual({ latitude: 40.7, longitude: -74 })
-  expect(JSON.parse(localStorage.getItem("weather-star:place")!)).toEqual({
-    latitude: 40.7,
-    longitude: -74,
-  })
+  expect(JSON.parse(localStorage.getItem("vapor-weather-9000:place")!)).toEqual(
+    {
+      latitude: 40.7,
+      longitude: -74,
+    },
+  )
 })
