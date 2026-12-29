@@ -14,7 +14,7 @@ const packages = lock.packages as Record<string, { resolved?: string }>
 
 test("no lockfile entry resolves from git (#207)", () => {
   const fromGit = Object.entries(packages)
-    .filter(([, pkg]) => pkg.resolved?.startsWith("git+"))
+    .filter(([, pkg]) => /^git[+:]/.test(pkg.resolved ?? ""))
     .map(([path, pkg]) => `${path} ${pkg.resolved}`)
   expect(fromGit).toEqual([])
 })
