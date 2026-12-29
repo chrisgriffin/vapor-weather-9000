@@ -8,7 +8,7 @@
 
 **Input**: Issue [#207](https://github.com/chrisgriffin/weather-star/issues/207)
 
-## User Scenarios & Testing *(mandatory)*
+## User Scenarios & Testing _(mandatory)_
 
 ### User Story 1 - Install with no git access (Priority: P1)
 
@@ -28,7 +28,7 @@ Whoever clones this repo runs `npm ci` and gets the shared Prettier, ESLint and 
 - A lockfile entry that resolves from git again (any package): the lockfile test fails, naming it.
 - `@chrisgriffin/config` left anywhere outside `CHANGELOG.md`: the runnable grep fails.
 
-## Requirements *(mandatory)*
+## Requirements _(mandatory)_
 
 ### Functional Requirements
 
@@ -37,7 +37,7 @@ Whoever clones this repo runs `npm ci` and gets the shared Prettier, ESLint and 
 - **FR-003**: `docs/architecture.md`, `docs/adr/ADR-003-engine-from-the-registry.md` and the comment in `test-utils/prettier-config.test.ts` MUST name `@chrisgriffinio/config`, and ADR-003 MUST no longer say the shared configs come from git.
 - **FR-004**: No formatting, lint or type rule changes.
 
-## Success Criteria *(mandatory)*
+## Success Criteria _(mandatory)_
 
 ### Measurable Outcomes
 
