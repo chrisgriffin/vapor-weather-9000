@@ -3,7 +3,7 @@
   "id": "broadcast-frame",
   "title": "BroadcastFrame",
   "status": "published",
-  "_comment": "The frame every forecast screen shares, 640 by 480 unless the app's stage sets --screen-width and --screen-height, laid out to the broadcasts' own measure. Its gradients (the backdrop and the header band, drawn below a blank strip of sky), the logo slot's overlap of the band, the panel's inset edge glow, the bar's double top line and its calc-ed inset, the tightened em line heights and the radar tone are things a style binding cannot express, so they live in the stylesheet only and Stylelint holds them to the --ws-* tier.",
+  "_comment": "The frame every forecast screen shares, 640 by 480 unless the app's stage sets --screen-width and --screen-height, laid out to the broadcasts' own measure. Its gradients (the backdrop and the header band, drawn below a blank strip of sky, and the radar's own band), the logo slot's overlap of the band, the panel's inset edge glow and bleed's dropping of it, the bar's double top line and its calc-ed inset, and the tightened em line heights are things a style binding cannot express, so they live in the stylesheet only and Stylelint holds them to the --ws-* tier.",
   "sources": {
     "code": {
       "path": "components/broadcast-frame/broadcast-frame.tsx",
@@ -153,7 +153,19 @@
             "token": "inset.4xl"
           }
         }
-      }
+      },
+      "variants": [
+        {
+          "when": {
+            "tone": "radar"
+          },
+          "padding": {
+            "inlineEnd": {
+              "token": "inset.3xl"
+            }
+          }
+        }
+      ]
     },
     "logo": {
       "base": {
@@ -176,7 +188,26 @@
         "margin": {
           "all": "raw(0)"
         }
-      }
+      },
+      "variants": [
+        {
+          "when": {
+            "tone": "radar"
+          },
+          "color": {
+            "token": "color.broadcast.text"
+          },
+          "fontFamily": {
+            "token": "font-family.heading"
+          },
+          "fontWeight": {
+            "token": "font-weight.bold"
+          },
+          "lineHeight": {
+            "token": "line-height.flat"
+          }
+        }
+      ]
     },
     "clock": {
       "base": {
@@ -188,7 +219,17 @@
             "token": "stack.xs"
           }
         }
-      }
+      },
+      "variants": [
+        {
+          "when": {
+            "tone": "radar"
+          },
+          "padding": {
+            "blockEnd": "raw(0)"
+          }
+        }
+      ]
     },
     "panel": {
       "base": {
@@ -205,7 +246,21 @@
             "token": "inset.3xl"
           }
         }
-      }
+      },
+      "variants": [
+        {
+          "when": {
+            "bleed": true
+          },
+          "background": "raw(none)",
+          "padding": {
+            "all": "raw(0)"
+          },
+          "margin": {
+            "inline": "raw(0)"
+          }
+        }
+      ]
     },
     "ticker": {
       "base": {

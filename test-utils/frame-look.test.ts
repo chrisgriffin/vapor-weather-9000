@@ -1,6 +1,7 @@
 // @vitest-environment node
 
 import { readFileSync } from "node:fs"
+import { createRequire } from "node:module"
 import { dirname, join } from "node:path"
 import { fileURLToPath } from "node:url"
 
@@ -135,3 +136,99 @@ test("the title has room for one line of 'Extended Forecast' beside the clock at
     "Extended Forecast".length * advance * titleFont,
   )
 })
+
+type Styles = Record<string, unknown>
+const kebab = (key: string) =>
+  key.replace(/[A-Z]/g, letter => `-${letter.toLowerCase()}`)
+
+const contract = JSON.parse(
+  readFileSync(
+    join(
+      dirname(fileURLToPath(import.meta.url)),
+      "../components/broadcast-frame/broadcast-frame.contract.json",
+    ),
+    "utf8",
+  ),
+) as { styles: Record<string, { variants?: ({ when: Styles } & Styles)[] }> }
+
+// A contract's styles as the declarations a stylesheet makes of them:
+// { padding: { inlineEnd: { token: "inset.3xl" } } } is
+// "padding-inline-end: var(--ws-inset-3xl)", and "raw(0)" is 0.
+const asCss = (styles: Styles, prefix = ""): string[] =>
+  Object.entries(styles).flatMap(([key, value]) => {
+    const property = [prefix, key === "all" ? "" : kebab(key)]
+      .filter(Boolean)
+      .join("-")
+    if (typeof value === "string")
+      return `${property}: ${value.replace(/^raw\((.+)\)$/, "$1")}`
+    const { token } = value as { token?: string }
+    return token
+      ? `${property}: var(--ws-${token.replaceAll(".", "-")})`
+      : asCss(value as Styles, property)
+  })
+
+// What a variant can bind: the properties design-delta's own schema lets a
+// variant state, each one whole token or a plain value. Layout, a gradient
+// and a shadow are not a variant's to state.
+const variantKeys = Object.keys(
+  (
+    createRequire(import.meta.url)(
+      "design-delta/schema/contract.schema.json",
+    ) as { $defs: { styleVariant: { properties: Styles } } }
+  ).$defs.styleVariant.properties,
+).filter(key => key !== "when")
+const bindableDeclaration = new RegExp(
+  `^(${variantKeys.map(kebab).join("|")})[\\w-]*: (var\\([\\w-]+\\)|[^()]+)$`,
+)
+const bindableIn = (rule: string) =>
+  rule
+    .replace(/\/\*.*?\*\//g, "")
+    .split(";")
+    .map(declaration => declaration.trim())
+    .filter(declaration => bindableDeclaration.test(declaration))
+
+test("every property a contract variant can state is compared (#208)", () => {
+  const declarations = variantKeys.map(key => `${kebab(key)}: 0`)
+  expect(declarations).toEqual(
+    expect.arrayContaining([
+      "inset: 0",
+      "border-width: 0",
+      "border: 0",
+      "max-width: 0",
+    ]),
+  )
+  expect(
+    bindableIn(
+      [
+        ...declarations,
+        "inset-block-start: 0",
+        "max-width: var(--ws-size-panel)",
+      ].join("; "),
+    ),
+  ).toHaveLength(declarations.length + 2)
+  expect(
+    bindableIn("display: grid; background: linear-gradient(red, blue)"),
+  ).toEqual([])
+})
+
+// `drift:verify` cannot place these selectors, and design-delta never compares
+// a raw() value with anything, so the two files are held together here (#208).
+test.each([
+  ["panel", { bleed: true }, ".panel[data-bleed]"],
+  ["header", { tone: "radar" }, '.frame[data-tone="radar"] .header'],
+  ["title", { tone: "radar" }, '.frame[data-tone="radar"] .title'],
+  ["clock", { tone: "radar" }, '.frame[data-tone="radar"] .clock'],
+])(
+  "the contract declares what the stylesheet sets on the %s for %j (#208)",
+  (element, when, selector) => {
+    const bindable = bindableIn(flat(selector))
+    expect(bindable).not.toHaveLength(0)
+    const variant = contract.styles[element].variants?.find(
+      variant => JSON.stringify(variant.when) === JSON.stringify(when),
+    )
+    const declared = Object.entries(variant ?? {}).filter(
+      ([key]) => key !== "when",
+    )
+    expect(asCss(Object.fromEntries(declared)).sort()).toEqual(bindable.sort())
+  },
+)
