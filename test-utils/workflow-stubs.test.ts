@@ -53,7 +53,7 @@ function bodyRefs(source: string) {
 }
 
 describe("every workflow stub (#28)", () => {
-  test("the six fleet stubs each call a chrisgriffin/workflows body", () => {
+  test("the five fleet stubs each call a chrisgriffin/workflows body", () => {
     expect(
       WORKFLOWS.filter(name => bodyRefs(read(name)).length > 0).sort(),
     ).toEqual([
@@ -62,7 +62,6 @@ describe("every workflow stub (#28)", () => {
       "create-github-release.yml",
       "release-pr.yml",
       "storybook-check.yml",
-      "sync-main-to-develop.yml",
     ])
   })
 
