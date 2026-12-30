@@ -17,4 +17,4 @@ No new file and no new code.
 
 ## Surfaces touched
 
-- `docs/adr/ADR-003-engine-from-the-registry.md` names the range.
+- `docs/adr/ADR-003-engine-from-the-registry.md` repeats the version number; it drops it.
