@@ -4,7 +4,7 @@ import { execFileSync } from "node:child_process"
 // it, so every vitest run builds it first: a bare `npx vitest run` passes on a
 // fresh checkout as well as `npm test` does (#127).
 export default function buildTokens() {
-  execFileSync(process.execPath, ["tokens/scripts/build-css.mjs"], {
+  execFileSync("node_modules/.bin/token-forge", ["build"], {
     stdio: "inherit",
   })
 }

@@ -28,7 +28,5 @@ test("a bare vitest run builds the tokens first", () => {
   expect(read("../vite.config.ts")).toMatch(
     /globalSetup:\s*\["\.\/vitest\.global-setup\.ts"\]/,
   )
-  expect(read("../vitest.global-setup.ts")).toContain(
-    "tokens/scripts/build-css.mjs",
-  )
+  expect(read("../vitest.global-setup.ts")).toContain("token-forge")
 })

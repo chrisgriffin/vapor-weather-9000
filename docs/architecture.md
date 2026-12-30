@@ -89,7 +89,8 @@ All in `app/radar/`.
 
 - `tokens/json/primitives/` holds raw values for color, spacing, type, radii and motion.
 - `tokens/json/semantics/` names those values by role, like `color.bg.default` or `inset.md`. Components use only these. A color has a light and a dark value, except the `color.broadcast.*` ones, which are the same in both.
-- `npm run build:tokens` builds them with [Terrazzo](https://terrazzo.app) into `tokens/css/tokens.css`, one `--vw-*` property per semantic token. Primitives are inlined and never ship ([ADR-001](adr/ADR-001-semantic-tokens-ship.md)).
+- `npm run build:tokens` builds them with [token-forge](https://github.com/chrisgriffin/token-forge) into `tokens/css/tokens.css`, one `--vw-*` property per semantic token. Primitives are inlined and never ship ([ADR-001](adr/ADR-001-semantic-tokens-ship.md)).
+- `tokens.config.mjs` holds what is this app's own: the prefix, the themes, the colors that are the same in both, and the color pairs that must pass WCAG AA or the build stops. Sizes stay in px, because the app draws on a 640×480 screen and scales that to the window.
 
 ### Components
 
@@ -109,7 +110,7 @@ Stylelint fails any color, size or font in a stylesheet that isn't a `--vw-*` to
 
 ### Storybook
 
-`.storybook/` serves the component stories and two pages. **Tokens** shows every token in both themes, and **Design Drift** shows design-delta's latest report. The accessibility panel reports issues without failing anything. Each component's axe test is what fails CI.
+`.storybook/` serves the component stories and two pages. **Tokens** shows every token in both themes, from token-forge's `buildManifest()`, and **Design Drift** shows design-delta's latest report. The accessibility panel reports issues without failing anything. Each component's axe test is what fails CI.
 
 ## Deploys and CI
 

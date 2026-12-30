@@ -19,11 +19,11 @@ vapor-weather-9000 builds its tokens with its own scripts under `tokens/scripts/
 
 ## Success criteria
 
-- [ ] **Runnable:** `test -f tokens.config.mjs && npm run build:tokens && ! test -e terrazzo.config.mjs && ! test -e tokens/scripts/build-css.mjs` exits 0. It exits 1 on `develop`: the work adds `tokens.config.mjs`.
-- [ ] The CSS and the token values that the app, the components, Storybook and the tests read all come from the package. The old build scripts, every reference to them and the dependencies only they used are gone.
-- [ ] Every custom property the `develop` build declares, in `:root` and in the dark theme, is still declared there with the same value. The pull request names every other difference in the file.
-- [ ] `tokens.config.mjs` holds what is this app's own: the `vw` prefix, the two themes, the broadcast colors that are the same in both, and the color pairs the build holds to WCAG AA.
-- [ ] A color pair is listed only when it passes in both themes today.
+- [x] **Runnable:** `test -f tokens.config.mjs && npm run build:tokens && ! test -e terrazzo.config.mjs && ! test -e tokens/scripts/build-css.mjs` exits 0. It exits 1 on `develop`: the work adds `tokens.config.mjs`.
+- [x] The CSS and the token values that the app, the components, Storybook and the tests read all come from the package. The old build scripts, every reference to them and the dependencies only they used are gone.
+- [x] Every custom property the `develop` build declares, in `:root` and in the dark theme, is still declared there with the same value. The pull request names every other difference in the file.
+- [x] `tokens.config.mjs` holds what is this app's own: the `vw` prefix, the two themes, the broadcast colors that are the same in both, and the color pairs the build holds to WCAG AA.
+- [x] A color pair is listed only when it passes in both themes today.
 
 ## Constraints
 

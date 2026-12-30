@@ -10,10 +10,10 @@ One config, `tokens.config.mjs`, replaces `terrazzo.config.mjs` and the build sc
 
 ## Edge cases
 
-- a primitive reaches the CSS — it never does. Test: `tokens/scripts/tokens.test.mjs` › only semantic tokens ship
-- a size is turned into rem, or a font size stops shipping — the test fails. Test: `tokens/scripts/tokens.test.mjs` › #228 every size ships in the unit it is written in
+- a primitive reaches the CSS — it never does. Test: `tokens/scripts/tokens.test.mjs` › every semantic token ships as a --vw-* property, and no primitive does
+- a size is turned into rem, or a font size stops shipping — the test fails. Test: `tokens/scripts/tokens.test.mjs` › sizes ship in px, font sizes included
 - a bare `vitest run` on a fresh checkout — the tokens are built first. Test: `test-utils/package-scripts.test.ts` › a bare vitest run builds the tokens first
-- a listed color pair under AA — the build stops, naming the pair and theme. Test: `tokens/scripts/tokens.test.mjs` › #228 a listed pair that drops under AA stops the build
+- a listed color pair under AA — the build stops, naming the pair and theme. Test: token-forge's own, which hold how it checks a pair
 
 ## Surfaces touched
 

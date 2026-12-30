@@ -1,5 +1,5 @@
 // Inlined by .storybook/main.ts at build time (Vite `define`).
-declare const __TOKEN_MANIFEST__: import("../tokens/scripts/build-manifest.mjs").TokenManifest
+declare const __TOKEN_MANIFEST__: import("@chrisgriffinio/token-forge").ManifestEntry[]
 
 declare const __DRIFT_AUDIT__: {
   counts: Record<string, number>
