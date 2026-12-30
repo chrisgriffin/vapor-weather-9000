@@ -18,15 +18,15 @@ export const WAVER = { min: 0.5, max: 1 }
  */
 export const TIMING = {
   stretch: [
-    "--ws-duration-roll-stretch-short",
-    "--ws-duration-roll-stretch-long",
+    "--vw-duration-roll-stretch-short",
+    "--vw-duration-roll-stretch-long",
   ],
   hesitate: [
-    "--ws-duration-roll-hesitate-short",
-    "--ws-duration-roll-hesitate-long",
+    "--vw-duration-roll-hesitate-short",
+    "--vw-duration-roll-hesitate-long",
   ],
-  waver: ["--ws-duration-roll-waver-short", "--ws-duration-roll-waver-long"],
-  gap: ["--ws-delay-roll-gap"],
+  waver: ["--vw-duration-roll-waver-short", "--vw-duration-roll-waver-long"],
+  gap: ["--vw-delay-roll-gap"],
 } as const
 
 type Timing = { -readonly [K in keyof typeof TIMING]: number[] }
@@ -36,7 +36,7 @@ const between = (random: () => number, min: number, max: number) =>
 
 /** The easing a stretch runs on: the `easing.roll-pace` token, read live. */
 const paceOf = (element: Element) =>
-  getComputedStyle(element).getPropertyValue("--ws-easing-roll-pace").trim() ||
+  getComputedStyle(element).getPropertyValue("--vw-easing-roll-pace").trim() ||
   "ease-in-out"
 
 /** A CSS time, in milliseconds or seconds, as milliseconds; nothing if it is not one. */

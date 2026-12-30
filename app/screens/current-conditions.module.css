@@ -9,9 +9,9 @@
   grid-template-columns: 244px minmax(0, 1fr);
   box-sizing: border-box;
   height: 100%;
-  padding-block: var(--ws-stack-lg) var(--ws-stack-md);
-  font-size: var(--ws-font-size-3xl);
-  line-height: var(--ws-line-height-flat);
+  padding-block: var(--vw-stack-lg) var(--vw-stack-md);
+  font-size: var(--vw-font-size-3xl);
+  line-height: var(--vw-line-height-flat);
 }
 
 .conditions p {
@@ -28,7 +28,7 @@
 
 /* Taller than its row, so centered on it rather than sat on its foot. */
 .temperature {
-  font-size: var(--ws-font-size-5xl);
+  font-size: var(--vw-font-size-5xl);
 }
 
 /* One line, so a long sky never spills into the rows above and below. */
@@ -40,7 +40,7 @@
 }
 
 .sky[data-size="small"] {
-  font-size: var(--ws-font-size-2xl);
+  font-size: var(--vw-font-size-2xl);
 }
 
 /* The words above already name the sky, so the icon is a picture only. */
@@ -70,7 +70,7 @@
 
 .place {
   overflow: hidden;
-  color: var(--ws-color-broadcast-title);
+  color: var(--vw-color-broadcast-title);
   text-overflow: ellipsis;
   white-space: nowrap;
 }
@@ -81,13 +81,13 @@
   grid-template-rows: subgrid;
   align-items: center;
   margin: 0;
-  padding-inline: var(--ws-inset-lg) var(--ws-inset-md);
+  padding-inline: var(--vw-inset-lg) var(--vw-inset-md);
 }
 
 .row {
   display: flex;
   justify-content: space-between;
-  gap: var(--ws-inline-md);
+  gap: var(--vw-inline-md);
   white-space: nowrap;
 }
 

@@ -3,6 +3,29 @@
 Entries start with the first release; `release-pr.yml` writes each one from
 the Conventional Commits since the previous tag.
 
+## [0.4.3](https://github.com/chrisgriffin/vapor-weather-9000/compare/v0.4.2...v0.4.3) (2026-12-29)
+
+### Bug Fixes
+
+* **app:** clear the old saved name on every save, and hold specs to the name test ([#218](https://github.com/chrisgriffin/vapor-weather-9000/issues/218)) ([2a035e4](https://github.com/chrisgriffin/vapor-weather-9000/commit/2a035e47689c66062c7539155ba470c3fbb55bae))
+* **test:** catch a git:// lockfile entry too ([#207](https://github.com/chrisgriffin/vapor-weather-9000/issues/207)) ([b73c78a](https://github.com/chrisgriffin/vapor-weather-9000/commit/b73c78acaf7854fbd2e67877744f0d4b42ec1943))
+
+### Documentation
+
+* **specs:** spec, plan and tasks for [#207](https://github.com/chrisgriffin/vapor-weather-9000/issues/207) ([ca0907a](https://github.com/chrisgriffin/vapor-weather-9000/commit/ca0907a35938351cd24cce38e5c724d86a2e8524))
+* **specs:** spec, plan and tasks for [#218](https://github.com/chrisgriffin/vapor-weather-9000/issues/218) ([e88e0e1](https://github.com/chrisgriffin/vapor-weather-9000/commit/e88e0e1cafe0fe5f9ee199cbf78f2cfa532e59a5))
+
+### Code Refactoring
+
+* **app:** save settings and place under vapor-weather-9000, moving old values ([#218](https://github.com/chrisgriffin/vapor-weather-9000/issues/218)) ([6052ddb](https://github.com/chrisgriffin/vapor-weather-9000/commit/6052ddbc7c7b355f0fff421a7fc1976a7a8fd09b))
+* rename the package and its links to vapor-weather-9000 ([#218](https://github.com/chrisgriffin/vapor-weather-9000/issues/218)) ([a4b1ca5](https://github.com/chrisgriffin/vapor-weather-9000/commit/a4b1ca5fe39864434555da32af3cce1f56eda5bc))
+* **test:** match only the git+ form npm writes in a lockfile ([#207](https://github.com/chrisgriffin/vapor-weather-9000/issues/207)) ([9f41c1b](https://github.com/chrisgriffin/vapor-weather-9000/commit/9f41c1bf81b315dfcb1ac40f6cbadcb17c276c2e))
+* **tokens:** change the token prefix from ws to vw ([#218](https://github.com/chrisgriffin/vapor-weather-9000/issues/218)) ([09b5857](https://github.com/chrisgriffin/vapor-weather-9000/commit/09b585751c9ba262990a06c50e03187a4ed54f8f))
+
+### Build System
+
+* **deps:** install the shared configs from npm as @chrisgriffinio/config ([#207](https://github.com/chrisgriffin/vapor-weather-9000/issues/207)) ([040e7b1](https://github.com/chrisgriffin/vapor-weather-9000/commit/040e7b187f306ef0ce78cec65d6d782f55b93363))
+
 ## [0.4.2](https://github.com/chrisgriffin/weather-star/compare/v0.4.1...v0.4.2) (2026-12-28)
 
 ### Bug Fixes

@@ -10,25 +10,25 @@
   box-sizing: border-box;
   width: 100%;
   height: 100%;
-  border: var(--ws-border-width-logo-ring) solid
-    var(--ws-color-broadcast-logo-edge);
-  border-radius: var(--ws-radius-logo);
-  outline: var(--ws-border-width-logo-rim) solid var(--ws-color-broadcast-logo);
+  border: var(--vw-border-width-logo-ring) solid
+    var(--vw-color-broadcast-logo-edge);
+  border-radius: var(--vw-radius-logo);
+  outline: var(--vw-border-width-logo-rim) solid var(--vw-color-broadcast-logo);
 
   /* Lit from below, as the era's logo boxes were: dark at the top. */
   background: linear-gradient(
     to bottom,
-    var(--ws-color-broadcast-logo-top),
-    var(--ws-color-broadcast-logo-bottom)
+    var(--vw-color-broadcast-logo-top),
+    var(--vw-color-broadcast-logo-bottom)
   );
 
   /* Spread by the rim's width, so the drop shadow clears the rim (which
      paints over it) by the full offset. */
-  box-shadow: 0.1em 0.1em 0 var(--ws-border-width-logo-rim)
-    var(--ws-color-broadcast-shadow);
-  color: var(--ws-color-broadcast-logo-edge);
-  font-family: var(--ws-font-family-logo);
-  font-weight: var(--ws-font-weight-black);
+  box-shadow: 0.1em 0.1em 0 var(--vw-border-width-logo-rim)
+    var(--vw-color-broadcast-shadow);
+  color: var(--vw-color-broadcast-logo-edge);
+  font-family: var(--vw-font-family-logo);
+  font-weight: var(--vw-font-weight-black);
   letter-spacing: -0.01em;
   text-align: center;
   text-shadow: none;

@@ -46,7 +46,7 @@ tokens/json  ── npm run build:tokens ──  tokens/css/tokens.css
 
 ### Controls
 
-- `settings-panel.tsx` is the gear in the corner. Its dialog holds units, the clock format, the CRT toggle, the location search and the music credit. `settings.ts` saves the choices in `localStorage`.
+- `settings-panel.tsx` is the gear in the corner. Its dialog holds units, the clock format, the CRT toggle, the location search and the music credit. `settings.ts` saves the choices in `localStorage`, through `saved.ts`, which also moves what was saved under the repo's old name.
 - `music.ts` loops ten lo-fi tracks, and `music-button.tsx` plays and pauses them. Browsers hold sound until the page gets a click or a key, so the music starts on the first one. It downloads nothing until it plays.
 - `fullscreen.tsx` is the Fullscreen button, left out in browsers that can't go fullscreen.
 - `footer.tsx` is the "Made by Chris Griffin" credit in the bottom-left corner.
@@ -89,7 +89,7 @@ All in `app/radar/`.
 
 - `tokens/json/primitives/` holds raw values for color, spacing, type, radii and motion.
 - `tokens/json/semantics/` names those values by role, like `color.bg.default` or `inset.md`. Components use only these. A color has a light and a dark value, except the `color.broadcast.*` ones, which are the same in both.
-- `npm run build:tokens` builds them with [Terrazzo](https://terrazzo.app) into `tokens/css/tokens.css`, one `--ws-*` property per semantic token. Primitives are inlined and never ship ([ADR-001](adr/ADR-001-semantic-tokens-ship.md)).
+- `npm run build:tokens` builds them with [Terrazzo](https://terrazzo.app) into `tokens/css/tokens.css`, one `--vw-*` property per semantic token. Primitives are inlined and never ship ([ADR-001](adr/ADR-001-semantic-tokens-ship.md)).
 
 ### Components
 
@@ -105,7 +105,7 @@ Each component is one folder in `components/` with seven files, covering the com
 
 A contract (`<name>.contract.json`) lists a component's props, its element structure and the tokens it uses. When the code disagrees with it, the code changes ([ADR-002](adr/ADR-002-contract-is-the-source.md)). `npm run drift:verify` runs [design-delta](https://github.com/chrisgriffin/design-delta) to check every component against its contract.
 
-Stylelint fails any color, size or font in a stylesheet that isn't a `--ws-*` token.
+Stylelint fails any color, size or font in a stylesheet that isn't a `--vw-*` token.
 
 ### Storybook
 
@@ -120,7 +120,7 @@ Stylelint fails any color, size or font in a stylesheet that isn't a `--ws-*` to
 ## Tooling
 
 - **design-delta** installs from npm on a caret range, so moving to a new minor version is a deliberate upgrade, with `npx design-delta dock` run after it ([ADR-003](adr/ADR-003-engine-from-the-registry.md)).
-- **Prettier, ESLint and TypeScript** settings come from the shared `@chrisgriffin/config`.
+- **Prettier, ESLint and TypeScript** settings come from the shared `@chrisgriffinio/config`, installed from npm.
 - **Coding agents** read `CLAUDE.md` first, or the design-delta section `dock` writes in `AGENTS.md`. `.claude/settings.json` runs design-delta after every edit, and `npm run scaffold -- <name>` creates a component folder with a draft contract.
 
 ## Other folders

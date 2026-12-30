@@ -24,7 +24,7 @@ const rule = (selector: string) =>
 test("the panel glows inward from its edges, with no drop shadow or bevel (#62)", () => {
   const panel = rule(".panel")
   expect(panel).toMatch(
-    /box-shadow: inset [^;]*var\(--ws-color-broadcast-panel-glow\);/,
+    /box-shadow: inset [^;]*var\(--vw-color-broadcast-panel-glow\);/,
   )
   expect(panel.match(/box-shadow:/g)).toHaveLength(1)
   expect(panel).not.toMatch(/\bborder/)
@@ -44,18 +44,18 @@ const flat = (selector: string) => rule(selector).replace(/\s+/g, " ")
 test("the bottom bar's top edge is a black line over a white one (#64)", () => {
   const ticker = flat(".ticker")
   expect(ticker).toMatch(
-    /border-block-start: var\(--ws-border-width-medium\) solid var\(--ws-color-broadcast-ticker-edge\);/,
+    /border-block-start: var\(--vw-border-width-medium\) solid var\(--vw-color-broadcast-ticker-edge\);/,
   )
   expect(ticker).toMatch(
-    /box-shadow: inset 0 var\(--ws-border-width-medium\) 0 var\(--ws-color-broadcast-ticker-highlight\);/,
+    /box-shadow: inset 0 var\(--vw-border-width-medium\) 0 var\(--vw-color-broadcast-ticker-highlight\);/,
   )
 })
 
 test("the band starts below a blank strip of sky (#64)", () => {
   const header = flat(".header")
-  expect(header).toMatch(/padding-block-start: var\(--ws-stack-lg\);/)
+  expect(header).toMatch(/padding-block-start: var\(--vw-stack-lg\);/)
   expect(header).toMatch(
-    /\) 0 var\(--ws-stack-lg\) \/ 100% calc\(100% - var\(--ws-stack-lg\)\) no-repeat;/,
+    /\) 0 var\(--vw-stack-lg\) \/ 100% calc\(100% - var\(--vw-stack-lg\)\) no-repeat;/,
   )
 })
 
@@ -65,19 +65,19 @@ test("the frame is laid out to the broadcasts' measure, the panel flush to the b
     /grid-template-rows: 108px 1fr;/,
   )
   expect(rule(".ticker")).not.toMatch(/margin/)
-  expect(flat(".panel")).toMatch(/margin-inline: var\(--ws-inset-3xl\);/)
+  expect(flat(".panel")).toMatch(/margin-inline: var\(--vw-inset-3xl\);/)
   expect(flat(".logo")).toMatch(/width: 104px; height: 82px;/)
 })
 
 test("the radar's header is lavender with a white title, a place's name white too (#66)", () => {
   expect(flat('.frame[data-tone="radar"] .header')).toMatch(
-    /var\(--ws-color-broadcast-radar-band-start\) [^;]*var\(--ws-color-broadcast-radar-band-end\)/,
+    /var\(--vw-color-broadcast-radar-band-start\) [^;]*var\(--vw-color-broadcast-radar-band-end\)/,
   )
   expect(flat('.frame[data-tone="radar"] .title')).toMatch(
-    /color: var\(--ws-color-broadcast-text\);/,
+    /color: var\(--vw-color-broadcast-text\);/,
   )
   expect(flat(".title[data-lead] > :first-child")).toMatch(
-    /color: var\(--ws-color-broadcast-text\);/,
+    /color: var\(--vw-color-broadcast-text\);/,
   )
 })
 
@@ -107,7 +107,7 @@ test("the title has room for one line of 'Extended Forecast' beside the clock at
     "utf8",
   )
   const px = (value: string) => {
-    const token = value.match(/^var\((--ws-[\w-]+)\)$/)?.[1]
+    const token = value.match(/^var\((--vw-[\w-]+)\)$/)?.[1]
     if (!token) return Number(value.replace("px", ""))
     return Number(tokens.match(new RegExp(`${token}: ([\\d.]+)px;`))?.[1])
   }
@@ -153,7 +153,7 @@ const contract = JSON.parse(
 
 // A contract's styles as the declarations a stylesheet makes of them:
 // { padding: { inlineEnd: { token: "inset.3xl" } } } is
-// "padding-inline-end: var(--ws-inset-3xl)", and "raw(0)" is 0.
+// "padding-inline-end: var(--vw-inset-3xl)", and "raw(0)" is 0.
 const asCss = (styles: Styles, prefix = ""): string[] =>
   Object.entries(styles).flatMap(([key, value]) => {
     const property = [prefix, key === "all" ? "" : kebab(key)]
@@ -163,7 +163,7 @@ const asCss = (styles: Styles, prefix = ""): string[] =>
       return `${property}: ${value.replace(/^raw\((.+)\)$/, "$1")}`
     const { token } = value as { token?: string }
     return token
-      ? `${property}: var(--ws-${token.replaceAll(".", "-")})`
+      ? `${property}: var(--vw-${token.replaceAll(".", "-")})`
       : asCss(value as Styles, property)
   })
 
@@ -202,7 +202,7 @@ test("every property a contract variant can state is compared (#208)", () => {
       [
         ...declarations,
         "inset-block-start: 0",
-        "max-width: var(--ws-size-panel)",
+        "max-width: var(--vw-size-panel)",
       ].join("; "),
     ),
   ).toHaveLength(declarations.length + 2)

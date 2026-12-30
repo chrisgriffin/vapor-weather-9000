@@ -16,4 +16,4 @@ VaporWeather 9000 cycles five screens about every ten seconds, as cable local fo
 
 ## Source
 
-- [GitHub repository](https://github.com/chrisgriffin/weather-star): the code, its design system and how it works.
+- [GitHub repository](https://github.com/chrisgriffin/vapor-weather-9000): the code, its design system and how it works.

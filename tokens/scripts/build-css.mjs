@@ -1,6 +1,6 @@
 // Builds tokens/css/tokens.css from the token source: the same
 // parse() → build() → write the Terrazzo CLI runs, over the merged document,
-// then every `var(--ws-primitive-*)` is inlined with its value and the
+// then every `var(--vw-primitive-*)` is inlined with its value and the
 // primitive declarations are dropped, so only the semantic tier ships.
 import { mkdirSync, writeFileSync } from "node:fs"
 

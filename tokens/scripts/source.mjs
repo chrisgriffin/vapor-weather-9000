@@ -6,7 +6,7 @@
 // as CSS.
 import { readdirSync, readFileSync } from "node:fs"
 
-export const PREFIX = "ws"
+export const PREFIX = "vw"
 
 const JSON_DIR = new URL("../json/", import.meta.url)
 

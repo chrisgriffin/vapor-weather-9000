@@ -2,6 +2,7 @@
  * Where the forecast is for: the address, then the place the viewer chose,
  * then the browser's position whenever it answers, then a default.
  */
+import { readSaved, writeSaved } from "../saved"
 
 export interface Location {
   latitude: number
@@ -77,12 +78,12 @@ export function browserStorage(win: Window = window): Storage | undefined {
   }
 }
 
-const SAVED_KEY = "weather-star:place"
+const SAVED_NAME = "place"
 
 /** The place the viewer chose on an earlier visit, or null. */
 export function savedPlace(storage: Storage | undefined): Location | null {
   try {
-    const value: unknown = JSON.parse(storage?.getItem(SAVED_KEY) ?? "null")
+    const value: unknown = JSON.parse(readSaved(storage, SAVED_NAME) ?? "null")
     const place = value as Partial<Place> | null
     // A place picked by name, or a position the browser gave, which has none.
     if (
@@ -102,7 +103,7 @@ export function savedPlace(storage: Storage | undefined): Location | null {
  */
 export function savePlace(storage: Storage | undefined, place: Location) {
   try {
-    storage?.setItem(SAVED_KEY, JSON.stringify(place))
+    writeSaved(storage, SAVED_NAME, JSON.stringify(place))
   } catch {
     // A browser that refuses storage still shows the place this visit.
   }

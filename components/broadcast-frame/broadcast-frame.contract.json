@@ -3,7 +3,7 @@
   "id": "broadcast-frame",
   "title": "BroadcastFrame",
   "status": "published",
-  "_comment": "The frame every forecast screen shares, 640 by 480 unless the app's stage sets --screen-width and --screen-height, laid out to the broadcasts' own measure. Its gradients (the backdrop and the header band, drawn below a blank strip of sky, and the radar's own band), the logo slot's overlap of the band, the panel's inset edge glow and bleed's dropping of it, the bar's double top line and its calc-ed inset, and the tightened em line heights are things a style binding cannot express, so they live in the stylesheet only and Stylelint holds them to the --ws-* tier.",
+  "_comment": "The frame every forecast screen shares, 640 by 480 unless the app's stage sets --screen-width and --screen-height, laid out to the broadcasts' own measure. Its gradients (the backdrop and the header band, drawn below a blank strip of sky, and the radar's own band), the logo slot's overlap of the band, the panel's inset edge glow and bleed's dropping of it, the bar's double top line and its calc-ed inset, and the tightened em line heights are things a style binding cannot express, so they live in the stylesheet only and Stylelint holds them to the --vw-* tier.",
   "sources": {
     "code": {
       "path": "components/broadcast-frame/broadcast-frame.tsx",

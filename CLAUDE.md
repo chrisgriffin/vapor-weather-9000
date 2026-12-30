@@ -1,6 +1,6 @@
 # Claude Instructions — VaporWeather 9000
 
-A browser weather app (repo `weather-star`) in the style of 1990s local cable forecasts, built on its own design system, which a coding agent can work in without drifting from its tokens and contracts. The app is `app/`; the design system is everything else.
+A browser weather app (repo `vapor-weather-9000`) in the style of 1990s local cable forecasts, built on its own design system, which a coding agent can work in without drifting from its tokens and contracts. The app is `app/`; the design system is everything else.
 How it works, for a person: [`docs/architecture.md`](docs/architecture.md).
 
 The fleet rules (spec, branch, commit, PR, and how a CI stub on [chrisgriffin/workflows](https://github.com/chrisgriffin/workflows) couples to check names and rulesets) are the fleet's shared `build.md` and `issue-filing.md`, laid as `.agents/` where the build loop runs; this file never restates them.
@@ -23,7 +23,7 @@ rolling `release/next` PR, and merging it cuts the release; never hand-bump
 ```bash
 npm run dev               # the app, served by Vite
 npm run build             # the app → dist/
-npm run build:tokens      # tokens/json → tokens/css/tokens.css (semantic --ws-* only)
+npm run build:tokens      # tokens/json → tokens/css/tokens.css (semantic --vw-* only)
 npm run record:nws        # record the weather service's real responses for the tests (calls the live API)
 npm run drift:verify      # design-delta: every contract against its code and styles
 npm run scaffold -- name  # a new component directory plus a draft contract
@@ -35,17 +35,17 @@ Accessibility: every component test calls `expectNoViolations` (`test-utils/axe.
 
 ## Architecture — the couplings no check catches
 
-| If you touch                                              | Then                                                                                                                   |
-| --------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------- |
-| `PREFIX` in `tokens/scripts/source.mjs`                   | `conventions.cssVarPrefix` in `design-delta.json`, and every `--ws-*` reference in `components/**` and `.storybook/**` |
-| a font family in `tokens/json/primitives/typography.json` | the font links in `.storybook/preview-head.html` and `index.html`                                                      |
-| a semantic token's `$extensions.mode`                     | `modeSelectors` in `terrazzo.config.mjs`, and the theme test in `tokens/scripts/tokens.test.mjs`                       |
-| a prop or an element in `<name>.tsx`                      | `<name>.contract.json` (props, anatomy) and `<name>.figma.tsx`; `npm run drift:verify` reports the first two           |
-| `components/badge/*`                                      | the templates in `scripts/scaffold-component.mjs`, which copy its shape                                                |
+| If you touch                                              | Then                                                                                                         |
+| --------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------ |
+| `PREFIX` in `tokens/scripts/source.mjs`                   | `conventions.cssVarPrefix` in `design-delta.json`, and every `--vw-*` reference (`git grep -e --vw-`)        |
+| a font family in `tokens/json/primitives/typography.json` | the font links in `.storybook/preview-head.html` and `index.html`                                            |
+| a semantic token's `$extensions.mode`                     | `modeSelectors` in `terrazzo.config.mjs`, and the theme test in `tokens/scripts/tokens.test.mjs`             |
+| a prop or an element in `<name>.tsx`                      | `<name>.contract.json` (props, anatomy) and `<name>.figma.tsx`; `npm run drift:verify` reports the first two |
+| `components/badge/*`                                      | the templates in `scripts/scaffold-component.mjs`, which copy its shape                                      |
 
 ## Non-negotiable invariants
 
-1. **Token-first styling.** Every color, space, font, radius and motion value in a stylesheet is a `--ws-*` custom property from `tokens/css/tokens.css`. Stylelint refuses a literal where a token belongs; do not widen its ignore list, add a token.
+1. **Token-first styling.** Every color, space, font, radius and motion value in a stylesheet is a `--vw-*` custom property from `tokens/css/tokens.css`. Stylelint refuses a literal where a token belongs; do not widen its ignore list, add a token.
 2. **The contract is the source of truth.** `name.contract.json` declares a component's props, anatomy and token bindings; the code and the stylesheet conform to it, never the other way around. A component with no contract fails the gate ([`docs/testing.md`](docs/testing.md)). An axis the contract marks `code: none` is design-only and never becomes a prop.
 3. **Semantic tokens only ship.** Primitives alias into semantics and are inlined at build; code never references a primitive, and a new value starts as a primitive aliased by a semantic token.
 4. **Generated files are not edited.** `tokens/css/`, `storybook-static/`, `.design-delta/reports/` and what `design-delta dock` writes are overwritten by their generators.

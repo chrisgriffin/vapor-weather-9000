@@ -4,13 +4,13 @@
   place-items: start center;
   min-height: 100vh;
   overflow: hidden;
-  background: var(--ws-color-broadcast-sky-top);
+  background: var(--vw-color-broadcast-sky-top);
 }
 
 /* The tube, black behind the picture while it comes on. */
 .fit {
   position: relative;
-  background: var(--ws-color-broadcast-shadow);
+  background: var(--vw-color-broadcast-shadow);
 }
 
 .screen {
@@ -33,8 +33,8 @@
 .powerOn {
   transform-origin: center;
   animation-name: power-on;
-  animation-duration: var(--ws-duration-power-on);
-  animation-timing-function: var(--ws-easing-power-on);
+  animation-duration: var(--vw-duration-power-on);
+  animation-timing-function: var(--vw-easing-power-on);
 }
 
 @keyframes power-on {
@@ -83,15 +83,15 @@
     repeating-linear-gradient(
       to bottom,
       transparent 0,
-      var(--ws-color-broadcast-crt-mask-gap) 1px,
+      var(--vw-color-broadcast-crt-mask-gap) 1px,
       transparent 2px
     ),
     repeating-linear-gradient(
       to right,
-      var(--ws-color-broadcast-crt-phosphor-red) 0 calc(var(--triad) / 3),
-      var(--ws-color-broadcast-crt-phosphor-green) calc(var(--triad) / 3)
+      var(--vw-color-broadcast-crt-phosphor-red) 0 calc(var(--triad) / 3),
+      var(--vw-color-broadcast-crt-phosphor-green) calc(var(--triad) / 3)
         calc(var(--triad) * 2 / 3),
-      var(--ws-color-broadcast-crt-phosphor-blue) calc(var(--triad) * 2 / 3)
+      var(--vw-color-broadcast-crt-phosphor-blue) calc(var(--triad) * 2 / 3)
         var(--triad)
     );
   mix-blend-mode: overlay;
@@ -111,7 +111,7 @@
   background: radial-gradient(
     ellipse at center,
     transparent 72%,
-    var(--ws-color-broadcast-crt-vignette)
+    var(--vw-color-broadcast-crt-vignette)
   );
   pointer-events: none;
 }
@@ -121,10 +121,10 @@
 .crt::after {
   position: absolute;
   inset: 0;
-  border-radius: var(--ws-radius-tube);
+  border-radius: var(--vw-radius-tube);
   box-shadow:
-    0 0 0 32px var(--ws-color-broadcast-shadow),
-    inset 0 0 28px var(--ws-color-broadcast-crt-vignette);
+    0 0 0 32px var(--vw-color-broadcast-shadow),
+    inset 0 0 28px var(--vw-color-broadcast-crt-vignette);
   content: "";
 }
 
@@ -142,8 +142,8 @@
   opacity: 0.05;
   mix-blend-mode: overlay;
   animation-name: grain;
-  animation-duration: var(--ws-duration-grain);
-  animation-timing-function: var(--ws-easing-grain);
+  animation-duration: var(--vw-duration-grain);
+  animation-timing-function: var(--vw-easing-grain);
   animation-iteration-count: infinite;
 }
 
@@ -197,16 +197,16 @@
   background: linear-gradient(
     to bottom,
     transparent,
-    var(--ws-color-broadcast-crt-roll-shadow) 15%,
+    var(--vw-color-broadcast-crt-roll-shadow) 15%,
     transparent 30%,
-    var(--ws-color-broadcast-crt-roll) 60%,
+    var(--vw-color-broadcast-crt-roll) 60%,
     transparent
   );
   mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='512' height='128'%3E%3Cfilter id='s'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.004 0.3' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 2.2 -0.5'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23s)'/%3E%3C/svg%3E");
   mask-size: 512px 100%;
   animation-name: roll-drift;
-  animation-duration: var(--ws-duration-roll-drift);
-  animation-timing-function: var(--ws-easing-roll);
+  animation-duration: var(--vw-duration-roll-drift);
+  animation-timing-function: var(--vw-easing-roll);
   animation-iteration-count: infinite;
 }
 

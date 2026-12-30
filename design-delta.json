@@ -11,7 +11,7 @@
     "stateFile": ".design-delta/state.json"
   },
   "conventions": {
-    "cssVarPrefix": "--ws-",
+    "cssVarPrefix": "--vw-",
     "stylesSuffix": ".module.css",
     "codeConnectSuffix": ".figma.tsx",
     "contractSuffix": ".contract.json",

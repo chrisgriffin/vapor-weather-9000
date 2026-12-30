@@ -29,10 +29,10 @@ test("saved settings are read back on the next visit (#94)", () => {
 })
 
 test("junk, or an unknown value, falls back to the default for that choice (#94)", () => {
-  localStorage.setItem("weather-star:settings", "{not json")
+  localStorage.setItem("vapor-weather-9000:settings", "{not json")
   expect(savedSettings(localStorage)).toEqual(DEFAULT_SETTINGS)
   localStorage.setItem(
-    "weather-star:settings",
+    "vapor-weather-9000:settings",
     JSON.stringify({ units: "kelvin", clock: "24", crt: "maybe" }),
   )
   expect(savedSettings(localStorage)).toEqual({

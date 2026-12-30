@@ -6,7 +6,7 @@
   height: 100%;
   margin: 0;
   overflow: hidden;
-  background: var(--ws-color-broadcast-map-water);
+  background: var(--vw-color-broadcast-map-water);
 }
 
 .base {
@@ -17,7 +17,7 @@
 }
 
 .land {
-  fill: var(--ws-color-broadcast-map-land);
+  fill: var(--vw-color-broadcast-map-land);
 }
 
 /* The band along a US border that the seam between the states and the
@@ -28,19 +28,19 @@
 
 .seamBand {
   fill: none;
-  stroke: var(--ws-color-broadcast-map-land);
+  stroke: var(--vw-color-broadcast-map-land);
   stroke-linecap: round;
   stroke-linejoin: round;
 }
 
 /* Over the land: a country's outline runs through a lake. */
 .lakes {
-  fill: var(--ws-color-broadcast-map-water);
+  fill: var(--vw-color-broadcast-map-water);
 }
 
 .borders {
   fill: none;
-  stroke: var(--ws-color-broadcast-map-border);
+  stroke: var(--vw-color-broadcast-map-border);
   stroke-width: 1;
 }
 
@@ -69,23 +69,23 @@
   display: grid;
   justify-items: center;
   transform: translate(-50%, -50%);
-  font-family: var(--ws-font-family-map);
-  font-size: var(--ws-font-size-3xl);
-  font-weight: var(--ws-font-weight-bold);
-  line-height: var(--ws-line-height-flat);
+  font-family: var(--vw-font-family-map);
+  font-size: var(--vw-font-size-3xl);
+  font-weight: var(--vw-font-weight-bold);
+  line-height: var(--vw-line-height-flat);
   letter-spacing: -0.08em;
   white-space: nowrap;
 }
 
 .name {
-  color: var(--ws-color-broadcast-text);
+  color: var(--vw-color-broadcast-text);
 }
 
 .reading {
   display: flex;
-  gap: var(--ws-inline-xs);
+  gap: var(--vw-inline-xs);
   align-items: center;
-  color: var(--ws-color-broadcast-title);
+  color: var(--vw-color-broadcast-title);
 }
 
 .icon {
@@ -98,11 +98,11 @@
   display: grid;
   justify-items: center;
   margin: 0;
-  color: var(--ws-color-broadcast-title);
-  font-family: var(--ws-font-family-heading);
-  font-size: var(--ws-font-size-xl);
-  font-weight: var(--ws-font-weight-bold);
-  line-height: var(--ws-line-height-heading);
+  color: var(--vw-color-broadcast-title);
+  font-family: var(--vw-font-family-heading);
+  font-size: var(--vw-font-size-xl);
+  font-weight: var(--vw-font-weight-bold);
+  line-height: var(--vw-line-height-heading);
   text-transform: none;
 }
 
@@ -112,7 +112,7 @@
 
 .key {
   display: flex;
-  gap: var(--ws-inline-xs);
+  gap: var(--vw-inline-xs);
   align-items: center;
 }
 
@@ -121,8 +121,8 @@
   height: 20px;
   background: linear-gradient(
     to right,
-    var(--ws-color-broadcast-radar-light) 0 33%,
-    var(--ws-color-broadcast-radar-moderate) 33% 66%,
-    var(--ws-color-broadcast-radar-heavy) 66%
+    var(--vw-color-broadcast-radar-light) 0 33%,
+    var(--vw-color-broadcast-radar-moderate) 33% 66%,
+    var(--vw-color-broadcast-radar-heavy) 66%
   );
 }
