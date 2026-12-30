@@ -29,6 +29,6 @@ test("a bare vitest run builds the tokens first", () => {
     /globalSetup:\s*\["\.\/vitest\.global-setup\.ts"\]/,
   )
   expect(read("../vitest.global-setup.ts")).toContain(
-    "tokens/scripts/build-css.mjs",
+    'execSync("npm run build:tokens"',
   )
 })

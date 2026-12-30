@@ -28,18 +28,18 @@ npm run record:nws        # record the weather service's real responses for the 
 npm run drift:verify      # design-delta: every contract against its code and styles
 npm run scaffold -- name  # a new component directory plus a draft contract
 npm run storybook         # the stories, the Tokens page, the Design Drift page
-npm run typecheck         # tsc: app, components, tokens/scripts, .storybook, types, vitest.*setup.ts
+npm run typecheck         # tsc: app, components, .storybook, types, vitest.*setup.ts
 ```
 
-Accessibility: every component test calls `expectNoViolations` (`test-utils/axe.ts`, axe-core in jsdom), so a violation fails the gate; fix the component, never the rule. The Storybook a11y addon only shows a panel and fails nothing; it is the only contrast check, since jsdom cannot measure contrast.
+Accessibility: every component test calls `expectNoViolations` (`test-utils/axe.ts`, axe-core in jsdom), so a violation fails the gate; fix the component, never the rule. The Storybook a11y addon only shows a panel and fails nothing. Contrast, which jsdom cannot measure: [`docs/testing.md`](docs/testing.md).
 
 ## Architecture — the couplings no check catches
 
 | If you touch                                              | Then                                                                                                         |
 | --------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------ |
-| `PREFIX` in `tokens/scripts/source.mjs`                   | `conventions.cssVarPrefix` in `design-delta.json`, and every `--vw-*` reference (`git grep -e --vw-`)        |
+| `prefix` in `tokens.config.mjs`                           | `conventions.cssVarPrefix` in `design-delta.json`, and every `--vw-*` reference (`git grep -e --vw-`)        |
 | a font family in `tokens/json/primitives/typography.json` | the font links in `.storybook/preview-head.html` and `index.html`                                            |
-| a semantic token's `$extensions.mode`                     | `modeSelectors` in `terrazzo.config.mjs`, and the theme test in `tokens/scripts/tokens.test.mjs`             |
+| the themes in `tokens.config.mjs`                         | the toolbar's list in `.storybook/preview.ts`, and the two columns in `.storybook/pages/tokens.stories.tsx`  |
 | a prop or an element in `<name>.tsx`                      | `<name>.contract.json` (props, anatomy) and `<name>.figma.tsx`; `npm run drift:verify` reports the first two |
 | `components/badge/*`                                      | the templates in `scripts/scaffold-component.mjs`, which copy its shape                                      |
 

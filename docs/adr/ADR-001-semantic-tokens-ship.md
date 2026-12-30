@@ -11,8 +11,8 @@ The token source has two tiers: primitives (a neutral ramp, one accent ramp, a s
 
 ## Decision
 
-`npm run build:tokens` emits only the semantic tier. A post-pass, `inlinePrimitives` in `tokens/scripts/inline-primitives.mjs` (run by `tokens/scripts/build-css.mjs`), replaces every `var(--vw-primitive-*)` with its final value, following a primitive that aliases another, and drops the primitive declarations; it fails the build on a reference cycle, a primitive declared twice, or a primitive left in its output. `tokens/scripts/tokens.test.mjs` fails when a primitive or a `var()` is left. A new value starts as a primitive aliased by a semantic token, never as a semantic literal.
+`npm run build:tokens` emits only the semantic tier. The build, `@chrisgriffinio/token-forge`, writes a primitive's final value wherever a token uses it, following a primitive that aliases another, and never declares the primitive. `tokens/scripts/tokens.test.mjs` fails when a primitive or a `var()` is in the output. A new value starts as a primitive aliased by a semantic token, never as a semantic literal.
 
 ## Consequences
 
-Components, Stylelint and the engine see one vocabulary, the semantic names, and a primitive can change without a component noticing. The Storybook Tokens page shows the primitive palette from the build manifest instead, since the CSS no longer carries it. A theme that needs a primitive directly would have to add a semantic alias for it, which is the point.
+Components, Stylelint and the engine see one vocabulary, the semantic names, and a primitive can change without a component noticing. The Storybook Tokens page shows the primitive palette from `buildManifest()` instead, since the CSS no longer carries it. A theme that needs a primitive directly would have to add a semantic alias for it, which is the point.

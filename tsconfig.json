@@ -11,7 +11,6 @@
   "include": [
     "app",
     "components",
-    "tokens/scripts",
     ".storybook/**/*",
     "types",
     "vitest.setup.ts",
