@@ -3,6 +3,22 @@
 Entries start with the first release; `release-pr.yml` writes each one from
 the Conventional Commits since the previous tag.
 
+## [0.5.0](https://github.com/chrisgriffin/vapor-weather-9000/compare/v0.4.3...v0.5.0) (2026-12-29)
+
+### Features
+
+* **broadcast-frame:** declare in the contract that bleed drops the panel's shadow ([36133e9](https://github.com/chrisgriffin/vapor-weather-9000/commit/36133e9a76c2bc51bb35218574710b7f2949a3b4))
+
+### Documentation
+
+* **spec:** move to design-delta 0.35.0 ([ea10950](https://github.com/chrisgriffin/vapor-weather-9000/commit/ea10950c68641ad2f4f5fcc661883cd7ee3a6bed))
+* **spec:** tick the design-delta 0.35.0 tasks ([fad6552](https://github.com/chrisgriffin/vapor-weather-9000/commit/fad6552f90a1c5bbf830a8cfa3ddf147b7ed1172))
+* stop repeating the design-delta version number ([fd7d4ae](https://github.com/chrisgriffin/vapor-weather-9000/commit/fd7d4ae857d883d6ad58fa99673239ddb2450a8f))
+
+### Build System
+
+* **deps:** bump minimatch from 11.0.10 to 11.0.31 ([c5c806d](https://github.com/chrisgriffin/vapor-weather-9000/commit/c5c806d6de71f53e39813dfc5b724d06a55bf41e))
+
 ## [0.4.3](https://github.com/chrisgriffin/vapor-weather-9000/compare/v0.4.2...v0.4.3) (2026-12-29)
 
 ### Bug Fixes
