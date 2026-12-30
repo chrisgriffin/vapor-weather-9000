@@ -31,7 +31,7 @@ npm run storybook         # the stories, the Tokens page, the Design Drift page
 npm run typecheck         # tsc: app, components, .storybook, types, vitest.*setup.ts
 ```
 
-Accessibility: every component test calls `expectNoViolations` (`test-utils/axe.ts`, axe-core in jsdom), so a violation fails the gate; fix the component, never the rule. The Storybook a11y addon only shows a panel and fails nothing. jsdom cannot measure contrast, so `contrast` in `tokens.config.mjs` lists the color pairs `npm run build:tokens` holds to WCAG AA in both themes; for any other pair the panel is the only check.
+Accessibility: every component test calls `expectNoViolations` (`test-utils/axe.ts`, axe-core in jsdom), so a violation fails the gate; fix the component, never the rule. The Storybook a11y addon only shows a panel and fails nothing. Contrast, which jsdom cannot measure: [`docs/testing.md`](docs/testing.md).
 
 ## Architecture — the couplings no check catches
 

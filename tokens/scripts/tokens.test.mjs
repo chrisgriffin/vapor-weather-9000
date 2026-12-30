@@ -48,7 +48,7 @@ test("a spacing or radius primitive is named by its size in px (#194)", () => {
   )
   assert.ok(sized.length > 15)
   for (const { id, value } of sized)
-    assert.equal(Number.parseFloat(value), Number(id.split(".")[1]), id)
+    assert.equal(value, `${id.split(".")[1]}px`, id)
 })
 
 test("a broadcast color has one value, every other semantic color one per theme (#194)", () => {
