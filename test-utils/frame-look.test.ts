@@ -168,8 +168,8 @@ const asCss = (styles: Styles, prefix = ""): string[] =>
   })
 
 // What a variant can bind: the properties design-delta's own schema lets a
-// variant state, each one whole token or a plain value. Layout, a gradient
-// and a shadow are not a variant's to state.
+// variant state, each one whole token or a plain value. Layout and a gradient
+// are not a variant's to state.
 const variantKeys = Object.keys(
   (
     createRequire(import.meta.url)(
