@@ -17,7 +17,7 @@ CI runs this as `build / ci`, and a PR merges only when it passes.
 
 | Step             | Fails when                                                                  |
 | ---------------- | --------------------------------------------------------------------------- |
-| `build:tokens`   | The token build breaks                                                      |
+| `build:tokens`   | token-forge refuses a token, or a listed color pair fails WCAG AA           |
 | `typecheck`      | TypeScript finds a type error                                               |
 | `prettier:check` | A file isn't formatted                                                      |
 | `lint`           | ESLint finds a problem                                                      |
@@ -92,7 +92,7 @@ Other tests in `test-utils/` check the repo's own setup.
 ## Accessibility
 
 - Every component test calls `expectNoViolations` from `test-utils/axe.ts`, which runs axe over the rendered DOM and fails on any violation. Fix the component, never the rule.
-- jsdom can't measure color contrast, so the Storybook accessibility panel is the only contrast check.
+- jsdom can't measure color contrast. The token build checks the pairs listed under `contrast` in `tokens.config.mjs`, in both themes. For any other pair, look at the Storybook accessibility panel.
 - Axe never presses a key, so `button.test.tsx` checks the keyboard itself, covering Tab, Enter, Space and a disabled button.
 
 ## Adding a test

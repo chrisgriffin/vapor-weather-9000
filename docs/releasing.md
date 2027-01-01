@@ -8,7 +8,7 @@ How a change to VaporWeather 9000 ships. A release is a `vX.Y.Z` tag and a GitHu
 2. `release-pr.yml` works out the next version from the commit messages and updates `package.json` and `CHANGELOG.md` in a rolling `release/next` PR into `main`.
 3. A person merges `release/next`. That merge is the release.
 4. `create-github-release.yml` tags the version and creates the GitHub Release from its changelog entry.
-5. `sync-main-to-develop.yml` merges `main` back into `develop`. If that conflicts, it opens a `sync/main-to-develop-*` PR for a person to merge.
+5. The maintainer's GitHub App merges `main` back into `develop`, with no PR. Only when that merge conflicts does it open one, from a `sync/main-to-develop-*` branch, for a person to resolve and merge.
 
 The same merge has Netlify rebuild the live site and Storybook.
 

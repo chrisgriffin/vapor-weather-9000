@@ -1,6 +1,6 @@
 {
   "name": "vapor-weather-9000",
-  "version": "0.5.0",
+  "version": "0.5.1",
   "private": true,
   "description": "A browser weather app in the style of 1990s local cable forecasts, built on its own design system: DTCG tokens, component contracts, Storybook, and the design-delta gate.",
   "license": "MIT",
@@ -17,7 +17,7 @@
     "dev": "vite",
     "prebuild": "npm run build:tokens",
     "build": "vite build",
-    "build:tokens": "node tokens/scripts/build-css.mjs",
+    "build:tokens": "token-forge build",
     "build:radar-cities": "node scripts/build-radar-cities.mjs",
     "record:nws": "RECORD_NWS=1 vitest run app/weather/recorded/record.test.ts",
     "prettier:check": "prettier --check .",
@@ -42,14 +42,12 @@
   "prettier": "@chrisgriffinio/config/prettier",
   "devDependencies": {
     "@chrisgriffinio/config": "^1.3.0",
+    "@chrisgriffinio/token-forge": "^0.2.1",
     "@figma/code-connect": "^2.1.1",
     "@storybook/addon-a11y": "^10.6.6",
     "@storybook/addon-docs": "^10.6.6",
     "@storybook/addon-themes": "^10.6.6",
     "@storybook/react-vite": "^10.6.6",
-    "@terrazzo/parser": "^2.10.0",
-    "@terrazzo/plugin-css": "^2.10.0",
-    "@terrazzo/token-tools": "^2.10.0",
     "@testing-library/jest-dom": "^7.0.1",
     "@testing-library/react": "^16.3.3",
     "@testing-library/user-event": "^14.6.8",
@@ -83,8 +81,6 @@
   },
   "overrides": {
     "minimatch@10": "11.0.10",
-    "@joshwooding/vite-plugin-react-docgen-typescript": {
-      "glob": "^14.0.6"
-    }
+    "glob": "^15.0.14"
   }
 }

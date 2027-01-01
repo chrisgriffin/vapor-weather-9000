@@ -2,9 +2,14 @@ import type { Meta, StoryObj } from "@storybook/react-vite"
 
 import styles from "./page.module.css"
 
-// The manifest tokens/scripts/build-manifest.mjs computes when Storybook
-// starts: every semantic token as a literal, colors per theme.
-const { semantic, themes, primitivePalette } = __TOKEN_MANIFEST__
+// Every token's final value, as the CSS ships it, a color's in each theme.
+const shipped = __TOKEN_MANIFEST__.filter(token => token.name)
+const colors = shipped.filter(token => token.type === "color")
+const scalars = shipped.filter(token => token.type !== "color")
+const palette = __TOKEN_MANIFEST__.filter(
+  token => token.tier === "primitive" && token.type === "color",
+)
+const categoryOf = ({ id }: { id: string }) => id.split(".")[0]
 
 const meta: Meta = {
   title: "Tokens/Tokens",
@@ -32,17 +37,18 @@ const Colors = () => (
         </tr>
       </thead>
       <tbody>
-        {Object.keys(themes.light).map(name => (
+        {colors.map(({ name, value, themes }) => (
           <tr key={name}>
             <td className={styles.code}>{name}</td>
-            <td className={styles.light}>
-              <Swatch value={themes.light[name]} />{" "}
-              <span className={styles.code}>{themes.light[name]}</span>
-            </td>
-            <td className={styles.dark}>
-              <Swatch value={themes.dark[name]} />{" "}
-              <span className={styles.code}>{themes.dark[name]}</span>
-            </td>
+            {(["light", "dark"] as const).map(theme => {
+              const color = themes?.[theme] ?? value
+              return (
+                <td key={theme} className={styles[theme]}>
+                  <Swatch value={color} />{" "}
+                  <span className={styles.code}>{color}</span>
+                </td>
+              )
+            })}
           </tr>
         ))}
       </tbody>
@@ -50,7 +56,7 @@ const Colors = () => (
   </>
 )
 
-const categories = [...new Set(semantic.map(t => t.category))]
+const categories = [...new Set(scalars.map(categoryOf))]
 
 const Scalars = () => (
   <>
@@ -59,8 +65,8 @@ const Scalars = () => (
         <h2 className={styles.heading}>{category}</h2>
         <table className={styles.table}>
           <tbody>
-            {semantic
-              .filter(t => t.category === category)
+            {scalars
+              .filter(t => categoryOf(t) === category)
               .map(t => (
                 <tr key={t.name}>
                   <td className={styles.code}>{t.name}</td>
@@ -84,9 +90,9 @@ const Palette = () => (
     </p>
     <table className={styles.table}>
       <tbody>
-        {primitivePalette.map(c => (
-          <tr key={c.path}>
-            <td className={styles.code}>{c.path}</td>
+        {palette.map(c => (
+          <tr key={c.id}>
+            <td className={styles.code}>{c.id}</td>
             <td>
               <Swatch value={c.value} />{" "}
               <span className={styles.code}>{c.value}</span>
@@ -103,9 +109,9 @@ export const Tokens: StoryObj = {
     <main className={styles.page}>
       <h1 className={styles.title}>Tokens</h1>
       <p className={styles.note}>
-        {Object.keys(themes.light).length} colors, {semantic.length} other
-        semantic tokens and {primitivePalette.length} primitives, from
-        tokens/json. Only the semantic tier ships, as --vw-* custom properties.
+        {colors.length} colors, {scalars.length} other semantic tokens and{" "}
+        {palette.length} primitives, from tokens/json. Only the semantic tier
+        ships, as --vw-* custom properties.
       </p>
       <Colors />
       <Scalars />
