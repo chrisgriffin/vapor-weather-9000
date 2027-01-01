@@ -3,6 +3,22 @@
 Entries start with the first release; `release-pr.yml` writes each one from
 the Conventional Commits since the previous tag.
 
+## [0.5.1](https://github.com/chrisgriffin/vapor-weather-9000/compare/v0.5.0...v0.5.1) (2027-01-01)
+
+### Bug Fixes
+
+* **deps:** override every glob to ^15.0.14 ([#230](https://github.com/chrisgriffin/vapor-weather-9000/issues/230)) ([16982f5](https://github.com/chrisgriffin/vapor-weather-9000/commit/16982f5a0c51bc52852df8dff9dc117129f7674b))
+
+### Documentation
+
+* **spec:** build the tokens with @chrisgriffinio/token-forge ([#228](https://github.com/chrisgriffin/vapor-weather-9000/issues/228)) ([a5a5754](https://github.com/chrisgriffin/vapor-weather-9000/commit/a5a57549c4f6aaa9019c8a715d92eb02baaf8afd))
+
+### Build System
+
+* **deps-dev:** bump js-yaml from 4.3.2 to 4.3.3 ([0039288](https://github.com/chrisgriffin/vapor-weather-9000/commit/0039288c0f89cd48572b5ff48aad19e756478cad))
+* **deps:** bump ws from 8.23.1 to 8.23.4 ([ffc85bd](https://github.com/chrisgriffin/vapor-weather-9000/commit/ffc85bded4e1c1403da403cc919f157f2cc63de5))
+* **tokens:** build the tokens with @chrisgriffinio/token-forge ([#228](https://github.com/chrisgriffin/vapor-weather-9000/issues/228)) ([dc59f58](https://github.com/chrisgriffin/vapor-weather-9000/commit/dc59f5865d41faf5ff27feb50fd4f5be9c35d01d))
+
 ## [0.5.0](https://github.com/chrisgriffin/vapor-weather-9000/compare/v0.4.3...v0.5.0) (2026-12-29)
 
 ### Features
